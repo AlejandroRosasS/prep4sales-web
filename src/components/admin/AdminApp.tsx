@@ -7,14 +7,17 @@ import { HomeView } from "@/components/HomeView";
 import { FieldEditor } from "@/components/admin/FieldEditor";
 import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
 import { LivePreview } from "@/components/admin/LivePreview";
+import { QotiAgenda, QotiCitas, QotiLeads } from "@/components/admin/Qoti";
 import { Toaster, toast } from "@/components/admin/Toast";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "leads" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
+type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
 const TABS: [Tab, string][] = [
   ["leads", "Leads"],
+  ["qcitas", "Citas Qoti"],
+  ["qagenda", "Agenda Qoti"],
   ["textos", "Textos"],
   ["lqoti", "Landing Qoti"],
   ["lshopin", "Landing Shopin"],
@@ -241,7 +244,9 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
       </div>
       <div className={tab === "previa" ? "" : tab === "textos" || tab === "lqoti" || tab === "lshopin" ? "adm-body wide" : "adm-body"}>
 
-        {tab === "leads" ? <Leads /> : null}
+        {tab === "leads" ? <><Leads /><QotiLeads /></> : null}
+        {tab === "qcitas" ? <QotiCitas /> : null}
+        {tab === "qagenda" ? <QotiAgenda /> : null}
 
         {tab === "textos" ? (
           <div className="adm-split">

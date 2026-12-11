@@ -328,6 +328,24 @@ footer{background:#001a3a;color:#c9d6e8;padding:56px max(5vw,18px) 56px;font-siz
 .adm-badge.st-ganado{background:#D0FAE5;color:var(--success)}
 .adm-badge.st-perdido,.adm-badge.st-descartado{background:#f1f1f1;color:#666}
 .adm-tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+/* Qoti en el panel: leads de demo, citas y agenda (datos en la base de Qoti) */
+.adm-badge.q-new{background:#fff3dc;color:#7a5200}
+.adm-badge.q-contacted,.adm-badge.q-qualified{background:#e6f7fe;color:#0b5a7e}
+.adm-badge.q-converted{background:#D0FAE5;color:var(--success)}
+.adm-badge.q-discarded{background:#f1f1f1;color:#666}
+.adm-badge.a-pending{background:#FFFBEB;color:#7a5200}
+.adm-badge.a-confirmed{background:#DFF6FE;color:#0b5a7e}
+.adm-badge.a-done{background:#D0FAE5;color:var(--success)}
+.adm-badge.a-cancelled,.adm-badge.a-no_show{background:#f1f1f1;color:#666}
+.adm-appt{cursor:default}
+.adm-qlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.adm-agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.adm-day{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adm-day b{min-width:96px}
+.adm-day input[type=time]{width:auto}
+.adm-day input{width:auto;flex:none}
+.adm-day input[type=number]{width:120px}
+.adm-day input[name$=".name"]{flex:1;min-width:200px}
 /* Legales y Libro de reclamaciones */
 .lr-link{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;color:#fff}
 .lr-link svg{width:18px;height:18px;flex:none}
