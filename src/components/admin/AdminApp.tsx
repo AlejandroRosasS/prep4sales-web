@@ -6,7 +6,8 @@ import { refreshSite } from "@/app/admin/actions";
 import { HomeView } from "@/components/HomeView";
 import { FieldEditor } from "@/components/admin/FieldEditor";
 import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
-import { LivePreview, type Focus } from "@/components/admin/LivePreview";
+import { LivePreview } from "@/components/admin/LivePreview";
+import { Toaster, toast } from "@/components/admin/Toast";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
 type Tab = "leads" | "textos" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
@@ -133,7 +134,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
   const [published, setPublished] = useState<Content>(defaults);
   const [hasDraft, setHasDraft] = useState(false);
   const [dirty, setDirty] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const setMsg = (m: { ok: boolean; text: string } | null) => { if (m) toast(m.text, m.ok); };
   const [busy, setBusy] = useState(false);
   const [versions, setVersions] = useState<Version[]>([]);
 
@@ -160,7 +161,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const update = (next: Content) => { setDoc(next); setDirty(true); setMsg(null); };
+  const update = (next: Content) => { setDoc(next); setDirty(true); };
   const differs = useMemo(() => JSON.stringify(doc) !== JSON.stringify(published), [doc, published]);
 
   async function uid() {
@@ -228,13 +229,13 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         <button className="btn btn-cta" onClick={publish} disabled={busy || (!differs && !hasDraft)}>Publicar</button>
         <button className="btn btn-ghost" onClick={onSignOut}>Salir</button>
       </div>
+      <Toaster />
       <nav className="adm-tabs" aria-label="Secciones del panel">
         {TABS.map(([k, l]) => (
           <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}{k === "leads" && newLeads ? ` (${newLeads} nuevos)` : ""}</button>
         ))}
       </nav>
       <div className={tab === "previa" ? "" : tab === "textos" ? "adm-body wide" : "adm-body"}>
-        {msg ? <p className={`adm-msg ${msg.ok ? "ok" : "err"}`} role="status" style={tab === "previa" ? { margin: 12 } : undefined}>{msg.text}</p> : null}
 
         {tab === "leads" ? <Leads /> : null}
 

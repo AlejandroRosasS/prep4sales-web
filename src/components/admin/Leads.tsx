@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SITE_KEY } from "@/content/defaults";
 import { browserClient } from "@/lib/supabase-browser";
+import { toast } from "@/components/admin/Toast";
 
 export type Lead = {
   id: string; created_at: string; name: string; email: string; company: string; phone: string; message: string;
@@ -69,8 +70,8 @@ export function Leads() {
     if (patch.status !== undefined && patch.status !== l.status) { upd.status = patch.status; upd.status_changed_at = now; }
     if (patch.notes !== undefined) upd.notes = patch.notes;
     const { error } = await sb.from("web_leads").update(upd).eq("id", l.id);
-    if (error) return setErr(`No se pudo guardar: ${error.message}`);
-    setErr("");
+    if (error) return toast(`No se pudo guardar: ${error.message}`, false);
+    toast(upd.status ? `${l.name}: estado cambiado a «${STATUS_LABEL[upd.status]}»` : `Notas de ${l.name} guardadas`);
     setLeads((ls) => (ls ?? []).map((x) => (x.id === l.id ? { ...x, ...upd } as Lead : x)));
   }
 
@@ -91,7 +92,7 @@ export function Leads() {
       <div className="adm-row" style={{ alignItems: "center", flexWrap: "wrap" }}>
         <h2>Leads de prep4sales.com</h2>
         <span style={{ flex: 1 }} />
-        <button className="adm-mini" onClick={load}>Actualizar</button>
+        <button className="adm-mini" onClick={async () => { await load(); toast("Leads actualizados"); }}>Actualizar</button>
         <button className="adm-mini" onClick={exportCsv} disabled={!shown.length}>Descargar CSV</button>
       </div>
       <p className="adm-help">Cada persona que escribe en el formulario de contacto aparece aquí. Muévela de estado a medida que avanzas y deja notas de lo conversado.</p>
