@@ -16,7 +16,7 @@ export function FieldEditor({ path, value, onChange, upload }: Props) {
   if (typeof value === "boolean") {
     return (
       <label className="adm-chk">
-        <input type="checkbox" checked={value} onChange={(e) => set(e.target.checked)} />
+        <input type="checkbox" data-path={path} checked={value} onChange={(e) => set(e.target.checked)} />
         {labelFor(path)}
       </label>
     );
@@ -36,7 +36,7 @@ export function FieldEditor({ path, value, onChange, upload }: Props) {
         {value.map((item, i) => (
           <div className="adm-row" key={i}>
             {isText ? (
-              <textarea aria-label={`${labelFor(path)} ${i + 1}`} value={item as string} rows={2}
+              <textarea aria-label={`${labelFor(path)} ${i + 1}`} data-path={`${path}.${i}`} value={item as string} rows={2}
                 onChange={(e) => set(value.map((x, j) => (j === i ? e.target.value : x)))} />
             ) : (
               <div className="adm-sec" style={{ padding: 14 }}>
@@ -80,9 +80,9 @@ function TextField({ path, value, onChange, long }: { path: string; value: strin
     <div className="adm-f">
       <label htmlFor={id}>{labelFor(path)}</label>
       {long ? (
-        <textarea id={id} value={value} rows={3} onChange={(e) => onChange(e.target.value)} />
+        <textarea id={id} data-path={path} value={value} rows={3} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input id={id} value={value} onChange={(e) => onChange(e.target.value)} />
+        <input id={id} data-path={path} value={value} onChange={(e) => onChange(e.target.value)} />
       )}
       {limit ? <span className={`cnt${value.length > limit ? " over" : ""}`}>{value.length} / {limit}</span> : null}
     </div>
@@ -98,7 +98,7 @@ function ImageField({ path, value, onChange, upload }: { path: string; value: st
       <label htmlFor={id}>{labelFor(path)}</label>
       <div className="adm-img">
         <span className={`thumb${light ? " light" : ""}`}>{value ? <img src={value} alt="" /> : null}</span>
-        <input id={id} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={busy} style={{ width: "auto", minHeight: 0 }}
+        <input id={id} data-path={path} type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={busy} style={{ width: "auto", minHeight: 0 }}
           onChange={async (e) => {
             const f = e.target.files?.[0];
             if (!f) return;
