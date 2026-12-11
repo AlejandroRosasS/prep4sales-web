@@ -5,12 +5,14 @@ export const LABELS: Record<string, string> = {
   "products.qoti": "Qoti", "products.shopin": "Shopin",
   hero: "Portada (hero)", qotiBlock: "Bloque Qoti", shopinBlock: "Bloque Shopin", selector: "Selector «¿Cuál es para ti?»",
   why: "Por qué Prep4Sales", finalCta: "Llamado final", contact: "Página de contacto", footer: "Pie de página",
+  company: "Datos de la empresa (legales)", legal: "Páginas legales", "legal.terms": "Términos y condiciones",
+  "legal.cancellation": "Cancelación y reembolsos", "legal.privacy": "Política de privacidad",
   // campos comunes
   name: "Nombre", slogan: "Eslogan", email: "Correo de contacto",
   title: "Título", titleSub: "Título (segunda línea, celeste)", lead: "Párrafo", kicker: "Antetítulo", text: "Texto",
   cta: "Botón principal", ctaSecondary: "Botón secundario", bullets: "Puntos (con check)", plans: "Planes", price: "Precio",
   plansNote: "Nota de precios", cards: "Tarjetas", icon: "Ícono (map, eye o hand)", about: "Descripción",
-  legal: "Texto legal del formulario", done: "Mensaje al enviar",
+  "contact.legal": "Texto legal del formulario", done: "Mensaje al enviar",
   qotiDoorTitle: "Puerta Qoti: título", qotiDoorSub: "Puerta Qoti: subtítulo",
   shopinDoorTitle: "Puerta Shopin: título", shopinDoorSub: "Puerta Shopin: subtítulo",
   domain: "Dominio que se muestra", url: "Dirección de su web", siteLive: "Su web ya está publicada (el menú y los enlaces van a su dominio)",
@@ -25,6 +27,8 @@ export const LABELS: Record<string, string> = {
   resultQotiTitle: "Resultado Qoti: título", resultQotiText: "Resultado Qoti: texto",
   resultShopinTitle: "Resultado Shopin: título", resultShopinText: "Resultado Shopin: texto",
   resultContactTitle: "Resultado contacto: título", resultContactText: "Resultado contacto: texto",
+  legalName: "Razón social", ruc: "RUC", address: "Dirección", phone: "Teléfono", hours: "Horario de atención",
+  updated: "Fecha de última actualización", sections: "Secciones (variables: {legalName} {ruc} {address} {email} {phone} {hours} {shopinPlans}; **negrita**, [texto](/ruta), línea en blanco = párrafo nuevo)",
   interestQoti: "Interés: Qoti", interestShopin: "Interés: Shopin", interestBoth: "Interés: los dos", interestOther: "Interés: otro",
 };
 

@@ -2,6 +2,8 @@
 // base solo lo que se edita; al leer, lo publicado se mezcla sobre esto, así que
 // una clave nueva agregada aquí aparece sin migrar datos.
 
+import { companyDefaults, legalDefaults } from "./legal";
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.prep4sales.com").replace(/\/$/, "");
 export const SITE_KEY = "prep4sales";
 
@@ -139,6 +141,8 @@ export const defaults = {
   footer: {
     about: "Herramientas para que los equipos comerciales de Latinoamérica vendan más y con control.",
   },
+  company: companyDefaults,
+  legal: legalDefaults,
 };
 
 export type Content = typeof defaults;
