@@ -148,8 +148,8 @@ export const defaults = {
   legal: legalDefaults,
   qotiPage: {
     ...qotiPage,
-    // Mientras la agenda de Qoti no esté publicada, la demo se pide por el formulario de contacto.
-    demoHref: "/contacto?interes=qoti",
+    // El agendador vive en el sistema Qoti; cada botón suma &cta=<origen>.
+    demoHref: "https://qoti.prep4sales.com/demo?utm_source=prep4sales",
     signInHref: "https://qoti.prep4sales.com/login",
   },
   shopinPage,

@@ -12,7 +12,7 @@ function Check({ className = "ico-check" }: { className?: string }) {
 
 function DemoCta({ t, demo, origin }: P & { origin: string }) {
   return (
-    <a className="btn btn-cta" href={demo} data-cta={`qoti-${origin}`}>
+    <a className="btn btn-cta" href={`${demo}${demo.includes("?") ? "&" : "?"}cta=${encodeURIComponent(origin)}`} data-cta={`qoti-${origin}`}>
       {t.cta.demo}
       <LandingIcon name="arrow" />
     </a>
