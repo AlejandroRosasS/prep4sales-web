@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import "@/app/shopin-landing.css";
+import { ShopinLanding } from "@/components/landing/ShopinLanding";
+import { getContent } from "@/lib/content";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { shopinPage: t } = await getContent();
+  return {
+    title: { absolute: t.meta.title },
+    description: t.meta.description,
+    alternates: { canonical: "/shopin" },
+    openGraph: { url: "/shopin", title: t.meta.title, description: t.meta.description },
+  };
+}
+
+export default async function ShopinPage() {
+  const c = await getContent();
+  return <ShopinLanding t={c.shopinPage} />;
+}

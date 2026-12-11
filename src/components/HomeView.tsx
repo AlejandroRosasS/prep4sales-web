@@ -47,9 +47,8 @@ export function HomeView({ c }: { c: Content }) {
             <CheckList items={qotiBlock.bullets} />
             <div className="ctas">
               <Link className="btn btn-cta" href={products.qoti.ctaHref} data-cta="band-qoti">{products.qoti.ctaLabel}</Link>
-              {products.qoti.siteLive ? <a className="lnk" href={products.qoti.url}>Ver la web de Qoti →</a> : null}
+              <Link className="lnk" href="/qoti">{products.qoti.pageLabel}</Link>
             </div>
-            <span className="dom">{products.qoti.domain}</span>
           </div>
           <div className="pb-pic">
             <div className="win q" aria-hidden="true">
@@ -93,9 +92,8 @@ export function HomeView({ c }: { c: Content }) {
             ) : null}
             <div className="ctas">
               <Link className="btn btn-black" href={products.shopin.ctaHref} data-cta="band-shopin">{products.shopin.ctaLabel}</Link>
-              {products.shopin.siteLive ? <a className="lnk" href={products.shopin.url}>Ver la web de Shopin →</a> : null}
+              <Link className="lnk" href="/shopin">{products.shopin.pageLabel}</Link>
             </div>
-            <span className="dom">{products.shopin.domain}</span>
           </div>
           <div className="pb-pic">
             <div className="win sp" aria-hidden="true">

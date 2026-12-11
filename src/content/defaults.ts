@@ -3,6 +3,8 @@
 // una clave nueva agregada aquí aparece sin migrar datos.
 
 import { companyDefaults, legalDefaults } from "./legal";
+import { qotiPage } from "./qoti-page";
+import { shopinPage } from "./shopin-page";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.prep4sales.com").replace(/\/$/, "");
 export const SITE_KEY = "prep4sales";
@@ -33,17 +35,13 @@ export const defaults = {
   products: {
     qoti: {
       name: "Qoti",
-      domain: "qoti.prep4sales.com",
-      url: "https://qoti.prep4sales.com",
-      siteLive: false,
+      pageLabel: "Conoce Qoti en detalle →",
       ctaLabel: "Agenda una demo de Qoti",
       ctaHref: "/contacto?interes=qoti",
     },
     shopin: {
       name: "Shopin",
-      domain: "shopin.prep4sales.com",
-      url: "https://shopin.prep4sales.com",
-      siteLive: false,
+      pageLabel: "Conoce Shopin en detalle →",
       ctaLabel: "Quiero mi tienda gratis",
       ctaHref: "/contacto?interes=shopin",
     },
@@ -148,9 +146,18 @@ export const defaults = {
   },
   company: companyDefaults,
   legal: legalDefaults,
+  qotiPage: {
+    ...qotiPage,
+    // Mientras la agenda de Qoti no esté publicada, la demo se pide por el formulario de contacto.
+    demoHref: "/contacto?interes=qoti",
+    signInHref: "https://qoti.prep4sales.com/login",
+  },
+  shopinPage,
 };
 
 export type Content = typeof defaults;
+export type QotiPage = Content["qotiPage"];
+export type ShopinPage = Content["shopinPage"];
 
 /** Mezcla lo publicado sobre los defaults: objetos se mezclan por clave; arrays y valores se reemplazan si el tipo coincide. */
 export function mergeContent<T>(base: T, over: unknown): T {
@@ -165,8 +172,7 @@ export function mergeContent<T>(base: T, over: unknown): T {
   return (typeof over === typeof base ? over : base) as T;
 }
 
-/** Destino del menú y enlaces de producto: el subdominio si su web está publicada; si no, su sección en esta portada. */
-export function productHref(c: Content, key: "qoti" | "shopin") {
-  const p = c.products[key];
-  return p.siteLive ? p.url : `/#${key}`;
+/** Destino del menú y enlaces de producto: su landing en este sitio (/qoti, /shopin). Los sistemas viven en sus subdominios. */
+export function productHref(_c: Content, key: "qoti" | "shopin") {
+  return `/${key}`;
 }

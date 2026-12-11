@@ -5,13 +5,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HomeView } from "@/components/HomeView";
 import { ContactView } from "@/components/ContactView";
+import { QotiLanding } from "@/components/landing/QotiLanding";
+import { ShopinLanding } from "@/components/landing/ShopinLanding";
+import "@/app/qoti-landing.css";
+import "@/app/shopin-landing.css";
 import { labelFor } from "@/components/admin/labels";
 
 const WIDTH = 1280;
 /** Dónde vive cada grupo en la página (selectores, en orden). */
 const SCOPE: Record<string, string[]> = {
   hero: [".hero"], qotiBlock: ["#qoti"], shopinBlock: ["#shopin"], selector: ["#para-ti"], why: ["#nosotros"],
-  finalCta: [".cta-band"], contact: ["main"], footer: ["footer"], site: [".hero", "footer"], images: ["header", ".hero", "#qoti", "#shopin"],
+  finalCta: [".cta-band"], qotiPage: ["main"], shopinPage: ["main"], contact: ["main"], footer: ["footer"], site: [".hero", "footer"], images: ["header", ".hero", "#qoti", "#shopin"],
 };
 
 const visible = (el: Element) => el.getClientRects().length > 0;
@@ -53,14 +57,14 @@ function findTarget(root: HTMLElement, group: string, value: unknown): Element |
 export type Focus = { path: string; value: unknown } | null;
 
 /** La web en miniatura al lado del editor: resalta lo que estás editando y lleva el scroll hasta ahí, como en Shopin. */
-export function LivePreview({ c, focus }: { c: Content; focus: Focus }) {
+export function LivePreview({ c, focus, page = "home" }: { c: Content; focus: Focus; page?: "home" | "qoti" | "shopin" }) {
   const scroller = useRef<HTMLDivElement>(null);
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [hl, setHl] = useState<{ top: number; left: number; w: number; h: number } | null>(null);
   const scrolledFor = useRef<string | null>(null);
-  const group = focus?.path.split(".")[0] ?? "hero";
+  const group = focus?.path.split(".")[0] ?? (page === "home" ? "hero" : page === "qoti" ? "qotiPage" : "shopinPage");
 
   useEffect(() => {
     const o = outer.current, i = inner.current;
@@ -99,7 +103,7 @@ export function LivePreview({ c, focus }: { c: Content; focus: Focus }) {
     { label: "Nosotros", href: "/#nosotros" },
     { label: "Contacto", href: "/contacto" },
   ];
-  const where = group === "contact" ? "Contacto" : "Inicio";
+  const where = page === "qoti" ? "Landing Qoti" : page === "shopin" ? "Landing Shopin" : group === "contact" ? "Contacto" : "Inicio";
   const label = focus ? `Editando: ${labelFor(focus.path.replace(/\.\d+$/, ""))}` : "";
 
   return (
@@ -109,7 +113,7 @@ export function LivePreview({ c, focus }: { c: Content; focus: Focus }) {
         <div ref={outer} className="adm-live-outer" style={{ height: box.h * scale || 400 }}>
           <div ref={inner} className="adm-live-page" style={{ width: WIDTH, transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden" }} inert>
             <Header nav={nav} logo={c.images.logoOnDark} />
-            <main>{group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
+            <main>{page === "qoti" ? <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} /> : page === "shopin" ? <ShopinLanding t={c.shopinPage} /> : group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
             <Footer c={c} />
           </div>
           {hl ? (

@@ -10,12 +10,14 @@ import { LivePreview } from "@/components/admin/LivePreview";
 import { Toaster, toast } from "@/components/admin/Toast";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "leads" | "textos" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
+type Tab = "leads" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
 const TABS: [Tab, string][] = [
   ["leads", "Leads"],
   ["textos", "Textos"],
+  ["lqoti", "Landing Qoti"],
+  ["lshopin", "Landing Shopin"],
   ["empresa", "Empresa y legales"],
   ["productos", "Productos y menú"],
   ["seo", "SEO y Google"],
@@ -237,7 +239,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         ))}
       </nav>
       </div>
-      <div className={tab === "previa" ? "" : tab === "textos" ? "adm-body wide" : "adm-body"}>
+      <div className={tab === "previa" ? "" : tab === "textos" || tab === "lqoti" || tab === "lshopin" ? "adm-body wide" : "adm-body"}>
 
         {tab === "leads" ? <Leads /> : null}
 
@@ -250,9 +252,26 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
                 </div>
               ))}
             </div>
-            <LivePreview c={doc} focus={focusPath ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
+            <LivePreview c={doc} page="home" focus={focusPath ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
           </div>
         ) : null}
+
+        {tab === "lqoti" || tab === "lshopin" ? (() => {
+          const g = tab === "lqoti" ? "qotiPage" : "shopinPage";
+          return (
+            <div className="adm-split">
+              <div className="adm-split-ed" onFocusCapture={(e) => { const p = (e.target as HTMLElement).closest<HTMLElement>("[data-path]")?.dataset.path; if (p) setFocusPath(p); }}>
+                <div className="adm-sec">
+                  <p className="adm-help">{g === "qotiPage"
+                    ? "Textos de www.prep4sales.com/qoti. «Destino de los botones de demo» decide a dónde llevan los botones: hoy al formulario de contacto; cuando la agenda de Qoti esté publicada, pon https://qoti.prep4sales.com/demo?utm_source=prep4sales."
+                    : "Textos de www.prep4sales.com/shopin y de su formulario «Quiero mi tienda» (/shopin/solicitar). Las solicitudes llegan a Leads con interés Shopin."}</p>
+                </div>
+                <FieldEditor path={g} value={doc[g]} onChange={(v) => update({ ...doc, [g]: v })} upload={upload} />
+              </div>
+              <LivePreview c={doc} page={g === "qotiPage" ? "qoti" : "shopin"} focus={focusPath?.startsWith(g) ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
+            </div>
+          );
+        })() : null}
 
         {tab === "empresa" ? (
           <>
@@ -270,7 +289,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         {tab === "productos" ? (
           <>
             <div className="adm-sec">
-              <p className="adm-help">Mientras la web de un producto no esté publicada, el menú y sus enlaces llevan a su sección en esta portada. Cuando su landing esté lista, marca «Su web ya está publicada» y publica: Qoti y Shopin en el menú pasarán a su subdominio.</p>
+              <p className="adm-help">El menú lleva a la landing de cada producto (www.prep4sales.com/qoti y /shopin). Aquí defines los botones de los bloques Qoti y Shopin de la portada; los textos de cada landing están en sus pestañas.</p>
             </div>
             <FieldEditor path="products" value={doc.products} onChange={(v) => update({ ...doc, products: v })} upload={upload} />
           </>
