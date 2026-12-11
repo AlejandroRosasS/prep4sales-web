@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { defaults } from "@/content/defaults";
+
+const site = defaults.site;
 
 export const metadata: Metadata = {
   title: "Política de privacidad",

@@ -16,3 +16,10 @@ Ver `.env.example`. Sin `RESEND_API_KEY` el formulario responde error y muestra 
 npm install
 npm run dev
 ```
+
+## Gestor de contenido (/admin)
+
+- Ruta oculta `/admin` (no enlazada, `noindex`, bloqueada en robots). Entra un admin de plataforma de Prep4Sales (`platform_admins`, rol owner/support) con contraseña y 2FA (TOTP).
+- Datos en el Supabase compartido: `web_docs (site, stage draft|published, body)` y `web_doc_versions` (historial), bucket `web-media`. Escribir exige `is_web_editor()` (admin + `aal2`); el público solo lee lo publicado.
+- Al publicar, la Server Action `refreshSite()` llama `updateTag("web-content")` y la web se actualiza al instante.
+- El panel se arma solo desde `src/content/defaults.ts`: una clave nueva ahí aparece en el panel (ponle nombre en `src/components/admin/labels.ts`).

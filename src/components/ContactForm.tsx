@@ -1,12 +1,20 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { contact, site } from "@/content/site";
+import type { Content } from "@/content/defaults";
 import { track } from "@/lib/track";
 
 const okMail = (v: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
-export function ContactForm({ initialInterest }: { initialInterest: string }) {
+export function ContactForm({ initialInterest, c }: { initialInterest: string; c: Content }) {
+  const contact = c.contact;
+  const site = c.site;
+  const interests = [
+    { value: "qoti", label: contact.interestQoti },
+    { value: "shopin", label: contact.interestShopin },
+    { value: "ambos", label: contact.interestBoth },
+    { value: "otro", label: contact.interestOther },
+  ];
   const [interest, setInterest] = useState(initialInterest);
   const [bad, setBad] = useState<Record<string, boolean>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -80,7 +88,7 @@ export function ContactForm({ initialInterest }: { initialInterest: string }) {
         <div className="field full">
           <span className="lbl" id="l-int">¿Qué te interesa?</span>
           <div className="chips" role="group" aria-labelledby="l-int">
-            {contact.interests.map((i) => (
+            {interests.map((i) => (
               <button key={i.value} type="button" aria-pressed={interest === i.value} onClick={() => setInterest(i.value)}>{i.label}</button>
             ))}
           </div>

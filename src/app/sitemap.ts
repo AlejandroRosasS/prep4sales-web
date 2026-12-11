@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/content/site";
+import { SITE_URL } from "@/content/defaults";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

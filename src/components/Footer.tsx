@@ -1,21 +1,21 @@
 import Link from "next/link";
-import { footer, products, site } from "@/content/site";
+import { productHref, type Content } from "@/content/defaults";
 
-export function Footer() {
+export function Footer({ c }: { c: Content }) {
   const year = new Date().getFullYear();
   return (
     <footer>
       <div className="wrap">
         <div className="foot">
           <div className="foot-brand">
-            <img src="/brand/prep4sales-on-dark.png" alt="Prep4Sales" width={168} height={38} />
-            <p>{footer.about}</p>
+            <img src={c.images.logoOnDark} alt="Prep4Sales" width={168} height={38} />
+            <p>{c.footer.about}</p>
           </div>
           <div>
             <h4>Productos</h4>
             <ul>
-              <li><a href={products.qoti.siteLive ? products.qoti.url : "/#qoti"}>Qoti</a></li>
-              <li><a href={products.shopin.siteLive ? products.shopin.url : "/#shopin"}>Shopin</a></li>
+              <li><a href={productHref(c, "qoti")}>Qoti</a></li>
+              <li><a href={productHref(c, "shopin")}>Shopin</a></li>
             </ul>
           </div>
           <div>
@@ -29,11 +29,11 @@ export function Footer() {
           <div>
             <h4>Contacto</h4>
             <ul>
-              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a href={`mailto:${c.site.email}`}>{c.site.email}</a></li>
             </ul>
           </div>
         </div>
-        <div className="copy"><span>© {year} Prep4Sales</span><span>{site.slogan}</span></div>
+        <div className="copy"><span>© {year} Prep4Sales</span><span>{c.site.slogan}</span></div>
       </div>
     </footer>
   );
