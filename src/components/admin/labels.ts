@@ -27,6 +27,8 @@ export const LABELS: Record<string, string> = {
   resultQotiTitle: "Resultado Qoti: título", resultQotiText: "Resultado Qoti: texto",
   resultShopinTitle: "Resultado Shopin: título", resultShopinText: "Resultado Shopin: texto",
   resultContactTitle: "Resultado contacto: título", resultContactText: "Resultado contacto: texto",
+  termsLabel: "Enlace a Términos", cancellationLabel: "Enlace a Cancelación y reembolsos", privacyLabel: "Enlace a Privacidad",
+  complaintsLabel: "Botón del Libro de reclamaciones", paymentNote: "Nota de pagos (vacío = no se muestra)",
   legalName: "Razón social", ruc: "RUC", address: "Dirección", phone: "Teléfono", hours: "Horario de atención",
   updated: "Fecha de última actualización", sections: "Secciones (variables: {legalName} {ruc} {address} {email} {phone} {hours} {shopinPlans}; **negrita**, [texto](/ruta), línea en blanco = párrafo nuevo)",
   interestQoti: "Interés: Qoti", interestShopin: "Interés: Shopin", interestBoth: "Interés: los dos", interestOther: "Interés: otro",

@@ -140,6 +140,11 @@ export const defaults = {
   },
   footer: {
     about: "Herramientas para que los equipos comerciales de Latinoamérica vendan más y con control.",
+    termsLabel: "Términos y condiciones",
+    cancellationLabel: "Cancelación y reembolsos",
+    privacyLabel: "Privacidad",
+    complaintsLabel: "Libro de reclamaciones",
+    paymentNote: "Pagos con tarjeta procesados de forma segura por Culqi",
   },
   company: companyDefaults,
   legal: legalDefaults,

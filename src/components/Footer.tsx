@@ -24,9 +24,9 @@ export function Footer({ c }: { c: Content }) {
             <ul>
               <li><Link href="/#nosotros">Nosotros</Link></li>
               <li><Link href="/contacto">Contacto</Link></li>
-              <li><Link href={legalRoutes.terms}>{c.legal.terms.title}</Link></li>
-              <li><Link href={legalRoutes.cancellation}>Cancelación y reembolsos</Link></li>
-              <li><Link href={legalRoutes.privacy}>Privacidad</Link></li>
+              <li><Link href={legalRoutes.terms}>{c.footer.termsLabel}</Link></li>
+              <li><Link href={legalRoutes.cancellation}>{c.footer.cancellationLabel}</Link></li>
+              <li><Link href={legalRoutes.privacy}>{c.footer.privacyLabel}</Link></li>
             </ul>
           </div>
           <div>
@@ -39,7 +39,7 @@ export function Footer({ c }: { c: Content }) {
               <li>
                 <Link href={legalRoutes.complaints} className="lr-link">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13v-3" /><path d="M9 8h6M9 12h4" /></svg>
-                  Libro de reclamaciones
+                  {c.footer.complaintsLabel}
                 </Link>
               </li>
             </ul>
@@ -47,7 +47,7 @@ export function Footer({ c }: { c: Content }) {
         </div>
         <div className="copy">
           <span>© {year} Prep4Sales · {c.company.legalName} · RUC {c.company.ruc}</span>
-          <span>Pagos con tarjeta procesados de forma segura por Culqi</span>
+          {c.footer.paymentNote ? <span>{c.footer.paymentNote}</span> : null}
         </div>
       </div>
     </footer>
