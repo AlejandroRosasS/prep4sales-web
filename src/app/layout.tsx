@@ -35,6 +35,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     logo: `${SITE_URL}/brand/prep4sales-on-light.png`,
     email: c.site.email,
     slogan: c.site.slogan,
+    legalName: c.company.legalName,
+    taxID: c.company.ruc,
+    ...(c.company.phone ? { telephone: c.company.phone } : {}),
+    ...(c.company.address ? { address: { "@type": "PostalAddress", streetAddress: c.company.address, addressCountry: "PE" } } : {}),
   };
   return (
     <html lang="es-PE" className={`${manrope.variable} ${nunito.variable}`}>

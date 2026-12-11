@@ -23,3 +23,8 @@ npm run dev
 - Datos en el Supabase compartido: `web_docs (site, stage draft|published, body)` y `web_doc_versions` (historial), bucket `web-media`. Escribir exige `is_web_editor()` (admin + `aal2`); el público solo lee lo publicado.
 - Al publicar, la Server Action `refreshSite()` llama `updateTag("web-content")` y la web se actualiza al instante.
 - El panel se arma solo desde `src/content/defaults.ts`: una clave nueva ahí aparece en el panel (ponle nombre en `src/components/admin/labels.ts`).
+
+## Páginas legales y Libro de reclamaciones (requisitos de Culqi e INDECOPI)
+
+- `/terminos`, `/cancelacion-y-reembolsos` y `/privacidad` salen de `legal` en `src/content/defaults.ts` (textos en `src/content/legal.ts`) y se editan en /admin. Los datos de la empresa (razón social, RUC, dirección, teléfono, horario) están en `company` y aparecen en el pie, en Contacto y en los textos vía `{legalName}`, `{ruc}`, `{address}`, `{email}`, `{phone}`, `{hours}` y `{shopinPlans}`.
+- `/libro-de-reclamaciones`: la hoja se registra con número correlativo del año (`000001-2026`) en `web_complaints` del Supabase compartido mediante `web_file_complaint()` (`supabase/web_complaints.sql`), llega por correo a `COMPLAINTS_TO` (o `CONTACT_TO`) y se envía copia al consumidor. Plazo de respuesta: 15 días hábiles.

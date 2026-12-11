@@ -11,6 +11,13 @@ export function ContactView({ c, interest }: { c: Content; interest: string }) {
           <span className="kicker">{c.contact.kicker}</span>
           <h1 style={{ fontSize: "clamp(32px,4vw,46px)" }}>{c.contact.title}</h1>
           <p className="lead">{c.contact.lead}</p>
+          <ul className="co-data">
+            <li><b>Correo:</b> <a href={`mailto:${c.site.email}`}>{c.site.email}</a></li>
+            {c.company.phone ? <li><b>Teléfono:</b> <a href={`tel:${c.company.phone.replace(/[^+\d]/g, "")}`}>{c.company.phone}</a></li> : null}
+            {c.company.hours ? <li><b>Horario:</b> {c.company.hours}</li> : null}
+            {c.company.address ? <li><b>Dirección:</b> {c.company.address}</li> : null}
+            <li className="muted">{c.company.legalName} · RUC {c.company.ruc}</li>
+          </ul>
         </div>
         <div className="panel">
           <ContactForm initialInterest={interest} c={c} />
