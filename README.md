@@ -22,7 +22,7 @@ npm run dev
 - Ruta oculta `/admin` (no enlazada, `noindex`, bloqueada en robots). Entra un admin de plataforma de Prep4Sales (`platform_admins`, rol owner/support) con contraseña y 2FA (TOTP).
 - Datos en el Supabase compartido: `web_docs (site, stage draft|published, body)` y `web_doc_versions` (historial), bucket `web-media`. Escribir exige `is_web_editor()` (admin + `aal2`); el público solo lee lo publicado.
 - Al publicar, la Server Action `refreshSite()` llama `updateTag("web-content")` y la web se actualiza al instante.
-- El panel se arma solo desde `src/content/defaults.ts`: una clave nueva ahí aparece en el panel (ponle nombre en `src/components/admin/labels.ts`).
+- El panel dibuja los campos desde `src/content/defaults.ts`, pero cada grupo tiene que estar listado en una pestaña de `src/components/admin/AdminApp.tsx` (`TEXT_GROUPS` o su propia pestaña) para aparecer; ponle nombre en `src/components/admin/labels.ts`.
 
 ## Páginas legales y Libro de reclamaciones (requisitos de Culqi e INDECOPI)
 
