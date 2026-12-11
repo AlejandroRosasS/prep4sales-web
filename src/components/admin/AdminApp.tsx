@@ -219,6 +219,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
 
   return (
     <>
+      <div className="adm-head">
       <div className="adm-top">
         <img src="/brand/prep4sales-on-dark.png" alt="Prep4Sales" />
         <span className="st">Contenido de www.prep4sales.com · {status}</span>
@@ -235,6 +236,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
           <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}{k === "leads" && newLeads ? ` (${newLeads} nuevos)` : ""}</button>
         ))}
       </nav>
+      </div>
       <div className={tab === "previa" ? "" : tab === "textos" ? "adm-body wide" : "adm-body"}>
 
         {tab === "leads" ? <Leads /> : null}
