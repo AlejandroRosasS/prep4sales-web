@@ -5,12 +5,15 @@ import { browserClient } from "@/lib/supabase-browser";
 import { refreshSite } from "@/app/admin/actions";
 import { HomeView } from "@/components/HomeView";
 import { FieldEditor } from "@/components/admin/FieldEditor";
+import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
+import { LivePreview, type Focus } from "@/components/admin/LivePreview";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "textos" | "productos" | "seo" | "imagenes" | "previa" | "historial";
+type Tab = "leads" | "textos" | "productos" | "seo" | "imagenes" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
 const TABS: [Tab, string][] = [
+  ["leads", "Leads"],
   ["textos", "Textos"],
   ["productos", "Productos y menú"],
   ["seo", "SEO y Google"],
@@ -122,7 +125,9 @@ function Mfa({ onDone }: { onDone: () => void }) {
 
 function Editor({ onSignOut }: { onSignOut: () => void }) {
   const sb = browserClient();
-  const [tab, setTab] = useState<Tab>("textos");
+  const [tab, setTab] = useState<Tab>("leads");
+  const newLeads = useNewLeadsCount();
+  const [focusPath, setFocusPath] = useState<string | null>(null);
   const [doc, setDoc] = useState<Content>(defaults);
   const [published, setPublished] = useState<Content>(defaults);
   const [hasDraft, setHasDraft] = useState(false);
@@ -224,17 +229,26 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
       </div>
       <nav className="adm-tabs" aria-label="Secciones del panel">
         {TABS.map(([k, l]) => (
-          <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>
+          <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}{k === "leads" && newLeads ? ` (${newLeads} nuevos)` : ""}</button>
         ))}
       </nav>
-      <div className={tab === "previa" ? "" : "adm-body"}>
+      <div className={tab === "previa" ? "" : tab === "textos" ? "adm-body wide" : "adm-body"}>
         {msg ? <p className={`adm-msg ${msg.ok ? "ok" : "err"}`} role="status" style={tab === "previa" ? { margin: 12 } : undefined}>{msg.text}</p> : null}
 
-        {tab === "textos"
-          ? TEXT_GROUPS.map((g) => (
-              <FieldEditor key={g} path={g} value={doc[g]} onChange={(v) => update({ ...doc, [g]: v })} upload={upload} />
-            ))
-          : null}
+        {tab === "leads" ? <Leads /> : null}
+
+        {tab === "textos" ? (
+          <div className="adm-split">
+            <div className="adm-split-ed">
+              {TEXT_GROUPS.map((g) => (
+                <div key={g} onFocusCapture={(e) => { const p = (e.target as HTMLElement).closest<HTMLElement>("[data-path]")?.dataset.path; if (p) setFocusPath(p); }}>
+                  <FieldEditor path={g} value={doc[g]} onChange={(v) => update({ ...doc, [g]: v })} upload={upload} />
+                </div>
+              ))}
+            </div>
+            <LivePreview c={doc} focus={focusPath ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
+          </div>
+        ) : null}
 
         {tab === "productos" ? (
           <>
@@ -290,4 +304,9 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
       </div>
     </>
   );
+}
+
+
+function getPath(obj: unknown, path: string): unknown {
+  return path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), obj);
 }
