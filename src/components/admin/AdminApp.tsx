@@ -9,12 +9,13 @@ import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
 import { LivePreview, type Focus } from "@/components/admin/LivePreview";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "leads" | "textos" | "productos" | "seo" | "imagenes" | "previa" | "historial";
+type Tab = "leads" | "textos" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
 const TABS: [Tab, string][] = [
   ["leads", "Leads"],
   ["textos", "Textos"],
+  ["empresa", "Empresa y legales"],
   ["productos", "Productos y menú"],
   ["seo", "SEO y Google"],
   ["imagenes", "Imágenes"],
@@ -248,6 +249,19 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
             </div>
             <LivePreview c={doc} focus={focusPath ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
           </div>
+        ) : null}
+
+        {tab === "empresa" ? (
+          <>
+            <div className="adm-sec">
+              <p className="adm-help">Datos de la empresa: salen en el pie, en Contacto, en las páginas legales y en el Libro de reclamaciones. Si dejas vacío el teléfono, la dirección o el horario, esa línea no se muestra. El correo de contacto está en Textos › Datos generales. Culqi e INDECOPI piden que la razón social, el RUC y la dirección estén visibles.</p>
+            </div>
+            <FieldEditor path="company" value={doc.company} onChange={(v) => update({ ...doc, company: v })} upload={upload} />
+            <div className="adm-sec">
+              <p className="adm-help">Páginas legales (Términos, Cancelación y reembolsos, Privacidad). En los textos puedes usar {"{legalName}"}, {"{ruc}"}, {"{address}"}, {"{email}"}, {"{phone}"}, {"{hours}"} y {"{shopinPlans}"}, que se completan solos; **negrita**, [texto](/ruta) para enlaces y una línea en blanco para empezar otro párrafo.</p>
+            </div>
+            <FieldEditor path="legal" value={doc.legal} onChange={(v) => update({ ...doc, legal: v })} upload={upload} />
+          </>
         ) : null}
 
         {tab === "productos" ? (
