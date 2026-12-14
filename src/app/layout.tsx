@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Nunito } from "next/font/google";
-import { SITE_URL, absUrl } from "@/content/defaults";
+import { SITE_URL, absUrl, defaults } from "@/content/defaults";
 import { getContent } from "@/lib/content";
 import "./globals.css";
 
@@ -15,7 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: c.seo.title, template: "%s | Prep4Sales" },
     description: c.seo.description,
     alternates: { canonical: "/" },
-    icons: { icon: c.images.favicon, shortcut: c.images.favicon, apple: c.images.appleIcon },
+    icons: {
+      // Google prefiere /favicon.ico y tamaños múltiplos de 48 px.
+      icon: c.images.favicon === defaults.images.favicon
+        ? [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/brand/favicon-96.png", sizes: "96x96", type: "image/png" }, { url: "/brand/favicon-192.png", sizes: "192x192", type: "image/png" }]
+        : [{ url: "/favicon.ico", sizes: "48x48" }, { url: c.images.favicon }],
+      shortcut: "/favicon.ico",
+      apple: c.images.appleIcon,
+    },
     openGraph: { type: "website", siteName: c.site.name, locale: "es_PE", url: "/", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
     twitter: { card: "summary_large_image", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
     ...(c.seo.indexing ? {} : { robots: { index: false, follow: false } }),
