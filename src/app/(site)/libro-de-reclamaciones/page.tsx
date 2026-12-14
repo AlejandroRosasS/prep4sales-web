@@ -3,12 +3,14 @@ import { ComplaintForm } from "@/components/ComplaintForm";
 import { complaints } from "@/content/legal";
 import { getContent } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: complaints.title,
-  description: complaints.description,
-  alternates: { canonical: "/libro-de-reclamaciones" },
-  openGraph: { url: "/libro-de-reclamaciones" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: complaints.title,
+    description: complaints.description,
+    alternates: { canonical: "/libro-de-reclamaciones" },
+    openGraph: { url: "/libro-de-reclamaciones", images: [(await getContent()).images.ogImage] },
+  };
+}
 
 export default async function Page() {
   const c = await getContent();

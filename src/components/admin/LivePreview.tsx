@@ -113,7 +113,7 @@ export function LivePreview({ c, focus, page = "home" }: { c: Content; focus: Fo
         <div ref={outer} className="adm-live-outer" style={{ height: box.h * scale || 400 }}>
           <div ref={inner} className="adm-live-page" style={{ width: WIDTH, transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden" }} inert>
             <Header nav={nav} logo={c.images.logoOnDark} />
-            <main>{page === "qoti" ? <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} /> : page === "shopin" ? <ShopinLanding t={c.shopinPage} /> : group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
+            <main>{page === "qoti" ? <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} mark={c.images.qotiMarkOnDark} /> : page === "shopin" ? <ShopinLanding t={c.shopinPage} images={c.images} /> : group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
             <Footer c={c} />
           </div>
           {hl ? (

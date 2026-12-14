@@ -31,6 +31,13 @@ export const defaults = {
     qotiOnDark: "/brand/qoti-wordmark-on-dark.png",
     qotiOnLight: "/brand/qoti-wordmark-on-light.png",
     shopinOnLight: "/brand/shopin-logo-on-light.png",
+    logoOnLight: "/brand/prep4sales-on-light.png",
+    qotiMarkOnDark: "/brand/qoti-mark-on-dark.png",
+    shopinCartOnLight: "/brand/shopin-cart-on-light.png",
+    shopinCartOnDark: "/brand/shopin-cart-on-dark.png",
+    favicon: "/brand/favicon.png",
+    appleIcon: "/brand/apple-icon.png",
+    ogImage: "/og.png",
   },
   products: {
     qoti: {
@@ -156,6 +163,11 @@ export const defaults = {
 };
 
 export type Content = typeof defaults;
+
+/** URL absoluta para una imagen: las subidas ya lo son; las del sitio van con su dominio. */
+export function absUrl(src: string) {
+  return /^https?:\/\//.test(src) ? src : `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`;
+}
 export type QotiPage = Content["qotiPage"];
 export type ShopinPage = Content["shopinPage"];
 

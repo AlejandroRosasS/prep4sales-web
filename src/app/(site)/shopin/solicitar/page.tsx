@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: t.meta.requestTitle },
     description: t.meta.requestDescription,
     alternates: { canonical: "/shopin/solicitar" },
-    openGraph: { url: "/shopin/solicitar", title: t.meta.requestTitle, description: t.meta.requestDescription },
+    openGraph: { url: "/shopin/solicitar", title: t.meta.requestTitle, description: t.meta.requestDescription , images: [(await getContent()).images.ogImage] },
   };
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Nunito } from "next/font/google";
-import { SITE_URL } from "@/content/defaults";
+import { SITE_URL, absUrl } from "@/content/defaults";
 import { getContent } from "@/lib/content";
 import "./globals.css";
 
@@ -15,8 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: c.seo.title, template: "%s | Prep4Sales" },
     description: c.seo.description,
     alternates: { canonical: "/" },
-    openGraph: { type: "website", siteName: c.site.name, locale: "es_PE", url: "/", title: c.seo.title, description: c.seo.description },
-    twitter: { card: "summary_large_image", title: c.seo.title, description: c.seo.description },
+    icons: { icon: c.images.favicon, shortcut: c.images.favicon, apple: c.images.appleIcon },
+    openGraph: { type: "website", siteName: c.site.name, locale: "es_PE", url: "/", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
+    twitter: { card: "summary_large_image", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
     ...(c.seo.indexing ? {} : { robots: { index: false, follow: false } }),
     ...(gsv ? { verification: { google: gsv } } : {}),
   };
@@ -32,7 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     "@id": `${SITE_URL}/#org`,
     name: c.site.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/prep4sales-on-light.png`,
+    logo: absUrl(c.images.logoOnLight),
     email: c.site.email,
     slogan: c.site.slogan,
     legalName: c.company.legalName,

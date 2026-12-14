@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: c.seo.contactTitle,
     description: c.seo.contactDescription,
     alternates: { canonical: "/contacto" },
-    openGraph: { url: "/contacto", title: c.seo.contactTitle, description: c.seo.contactDescription },
+    openGraph: { url: "/contacto", title: c.seo.contactTitle, description: c.seo.contactDescription , images: [(await getContent()).images.ogImage] },
   };
 }
 

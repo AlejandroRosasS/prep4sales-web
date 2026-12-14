@@ -108,7 +108,7 @@ background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-nunito),Nunito,ui
 .sl .cross img{height:28px;width:auto;background:var(--p4s-navy);padding:8px 12px;border-radius:12px;box-sizing:content-box}
 @media (max-width:700px){.sl .cross{grid-template-columns:1fr}}
 .sl .cta-band{background:#000;color:#fff;border-radius:26px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
-.sl .cta-band::after{content:"";position:absolute;right:-30px;bottom:-40px;width:220px;height:220px;background:url(/brand/shopin-cart-on-dark.png) center/contain no-repeat;opacity:.12}
+.sl .cta-band::after{content:"";position:absolute;right:-30px;bottom:-40px;width:220px;height:220px;background:var(--cart-bg,url(/brand/shopin-cart-on-dark.png)) center/contain no-repeat;opacity:.12}
 .sl .cta-band p{color:#cfcfcf;margin-top:10px}
 .sl .cta-band .ctas{margin-top:0;position:relative;z-index:1}
 @media (max-width:800px){.sl .cta-band{grid-template-columns:1fr}}

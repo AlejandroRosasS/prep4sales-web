@@ -3,7 +3,7 @@ import { FlowSteps } from "./FlowSteps";
 import { LandingIcon, type LandingIconName } from "./LandingIcon";
 import { PersonaTabs } from "./PersonaTabs";
 
-type P = { t: QotiPage; demo: string };
+type P = { t: QotiPage; demo: string; mark?: string };
 
 
 function Check({ className = "ico-check" }: { className?: string }) {
@@ -49,7 +49,7 @@ function Blocks({ t, values }: { t: QotiPage; values: number[] }) {
   );
 }
 
-function Hero({ t, demo }: P) {
+function Hero({ t, demo, mark }: P) {
   const h = t.hero;
   return (
     <section className="hero" id="producto">
@@ -80,7 +80,7 @@ function Hero({ t, demo }: P) {
         <div className="stage" role="img" aria-label={h.stageLabel}>
           <div className="app" aria-hidden="true">
             <div className="app-side">
-              <img src="/brand/qoti-mark-on-dark.png" alt="" width={26} height={24} />
+              <img src={mark || "/brand/qoti-mark-on-dark.png"} alt="" width={26} height={24} />
               <i />
               <i className="on" />
               <i />
@@ -116,7 +116,7 @@ function Hero({ t, demo }: P) {
           <div className="phone" aria-hidden="true">
             <div className="phone-in">
               <div className="ttl">
-                <img src="/brand/qoti-mark-on-dark.png" alt="" width={16} height={15} />
+                <img src={mark || "/brand/qoti-mark-on-dark.png"} alt="" width={16} height={15} />
                 {h.phoneTitle}
               </div>
               <div className="notif">
@@ -398,10 +398,10 @@ function Cards({
 }
 
 /** Landing de Qoti en www.prep4sales.com/qoti. Cada sección empuja a un solo lugar: agendar la demostración. */
-export function QotiLanding({ t, demo, signIn }: P & { signIn: string }) {
+export function QotiLanding({ t, demo, signIn, mark }: P & { signIn: string }) {
   return (
     <div className="ql ql-page">
-      <Hero t={t} demo={demo} />
+      <Hero t={t} demo={demo} mark={mark} />
       <Pains t={t} demo={demo} />
       <Management t={t} demo={demo} />
       <VsCrm t={t} demo={demo} />

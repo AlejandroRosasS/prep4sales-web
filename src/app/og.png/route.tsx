@@ -2,11 +2,10 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Prep4Sales: software para vender más en Latinoamérica";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Imagen por defecto para compartir en redes (1200×630). En /admin › Imágenes se puede reemplazar.
+const size = { width: 1200, height: 630 };
 
-export default async function OG() {
+export async function GET() {
   const logo = await readFile(join(process.cwd(), "public/brand/prep4sales-on-dark.png"));
   const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(

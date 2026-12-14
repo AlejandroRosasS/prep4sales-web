@@ -9,11 +9,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: t.meta.homeTitle },
     description: t.meta.homeDescription,
     alternates: { canonical: "/qoti" },
-    openGraph: { url: "/qoti", title: t.meta.homeTitle, description: t.meta.homeDescription },
+    openGraph: { url: "/qoti", title: t.meta.homeTitle, description: t.meta.homeDescription , images: [(await getContent()).images.ogImage] },
   };
 }
 
 export default async function QotiPage() {
   const c = await getContent();
-  return <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} />;
+  return <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} mark={c.images.qotiMarkOnDark} />;
 }

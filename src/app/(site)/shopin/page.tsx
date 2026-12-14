@@ -9,11 +9,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: t.meta.title },
     description: t.meta.description,
     alternates: { canonical: "/shopin" },
-    openGraph: { url: "/shopin", title: t.meta.title, description: t.meta.description },
+    openGraph: { url: "/shopin", title: t.meta.title, description: t.meta.description , images: [(await getContent()).images.ogImage] },
   };
 }
 
 export default async function ShopinPage() {
   const c = await getContent();
-  return <ShopinLanding t={c.shopinPage} />;
+  return <ShopinLanding t={c.shopinPage} images={c.images} />;
 }

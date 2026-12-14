@@ -9,24 +9,18 @@ import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
 import { LivePreview } from "@/components/admin/LivePreview";
 import { QotiAgenda, QotiCitas, QotiLeads } from "@/components/admin/Qoti";
 import { Toaster, toast } from "@/components/admin/Toast";
+import { ImagesPanel } from "@/components/admin/Images";
+import { NavIcon, type IconName } from "@/components/admin/NavIcon";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
 type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
-const TABS: [Tab, string][] = [
-  ["leads", "Leads"],
-  ["qcitas", "Citas Qoti"],
-  ["qagenda", "Agenda Qoti"],
-  ["textos", "Textos"],
-  ["lqoti", "Landing Qoti"],
-  ["lshopin", "Landing Shopin"],
-  ["empresa", "Empresa y legales"],
-  ["productos", "Productos y menú"],
-  ["seo", "SEO y Google"],
-  ["imagenes", "Imágenes"],
-  ["previa", "Vista previa"],
-  ["historial", "Historial"],
+/** Menú lateral por grupos, como el panel de Shopin. */
+const NAV: { title: string; items: [Tab, string, IconName][] }[] = [
+  { title: "", items: [["leads", "Leads", "inbox"], ["qcitas", "Citas Qoti", "calendar"], ["qagenda", "Agenda Qoti", "clock"]] },
+  { title: "Contenido", items: [["textos", "Textos", "type"], ["lqoti", "Landing Qoti", "page"], ["lshopin", "Landing Shopin", "bag"], ["imagenes", "Imágenes", "image"], ["empresa", "Empresa y legales", "scale"]] },
+  { title: "Sitio", items: [["productos", "Productos y menú", "menu"], ["seo", "SEO y Google", "globe"], ["previa", "Vista previa", "eye"], ["historial", "Historial", "history"]] },
 ];
 const TEXT_GROUPS: (keyof Content)[] = ["hero", "qotiBlock", "shopinBlock", "selector", "why", "finalCta", "contact", "footer", "site"];
 
@@ -134,6 +128,11 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
   const sb = browserClient();
   const [tab, setTab] = useState<Tab>("leads");
   const newLeads = useNewLeadsCount();
+  const [collapsed, setCollapsed] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => { setCollapsed(localStorage.getItem("adm-nav-collapsed") === "1"); }, []);
+  const toggleCollapsed = () => setCollapsed((c) => { localStorage.setItem("adm-nav-collapsed", c ? "0" : "1"); return !c; });
+  const go = (k: Tab) => { setTab(k); setNavOpen(false); window.scrollTo(0, 0); };
   const [focusPath, setFocusPath] = useState<string | null>(null);
   const [doc, setDoc] = useState<Content>(defaults);
   const [published, setPublished] = useState<Content>(defaults);
@@ -226,7 +225,8 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
     <>
       <div className="adm-head">
       <div className="adm-top">
-        <img src="/brand/prep4sales-on-dark.png" alt="Prep4Sales" />
+        <button className="adm-burger" aria-label={navOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={navOpen} onClick={() => setNavOpen((o) => !o)}><NavIcon name="menu" /></button>
+        <img src={doc.images.logoOnDark} alt="Prep4Sales" />
         <span className="st">Contenido de www.prep4sales.com · {status}</span>
         <span className="adm-spacer" />
         <a className="btn btn-ghost" href="/" target="_blank" rel="noreferrer">Ver la web</a>
@@ -236,12 +236,29 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         <button className="btn btn-ghost" onClick={onSignOut}>Salir</button>
       </div>
       <Toaster />
-      <nav className="adm-tabs" aria-label="Secciones del panel">
-        {TABS.map(([k, l]) => (
-          <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}{k === "leads" && newLeads ? ` (${newLeads} nuevos)` : ""}</button>
-        ))}
-      </nav>
       </div>
+      <div className={`adm-shell${collapsed ? " collapsed" : ""}${navOpen ? " open" : ""}`}>
+      <aside className="adm-side" aria-label="Secciones del panel">
+        <nav>
+          {NAV.map((g, gi) => (
+            <div className="adm-side-g" key={gi}>
+              {g.title ? <span className="adm-side-t">{g.title}</span> : null}
+              {g.items.map(([k, l, ic]) => (
+                <button key={k} aria-current={tab === k ? "page" : undefined} title={collapsed ? l : undefined} onClick={() => go(k)}>
+                  <NavIcon name={ic} />
+                  <span className="lb">{l}</span>
+                  {k === "leads" && newLeads ? <span className="ct" aria-label={`${newLeads} nuevos`}>{newLeads}</span> : null}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <button className="adm-side-col" onClick={toggleCollapsed} aria-label={collapsed ? "Expandir menú" : "Contraer menú"} title={collapsed ? "Expandir menú" : "Contraer menú"}>
+          <NavIcon name={collapsed ? "expand" : "collapse"} /><span className="lb">Contraer menú</span>
+        </button>
+      </aside>
+      {navOpen ? <div className="adm-side-scrim" onClick={() => setNavOpen(false)} aria-hidden="true" /> : null}
+      <div className="adm-main">
       <div className={tab === "previa" ? "" : tab === "textos" || tab === "lqoti" || tab === "lshopin" ? "adm-body wide" : "adm-body"}>
 
         {tab === "leads" ? <><Leads /><QotiLeads /></> : null}
@@ -310,12 +327,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         ) : null}
 
         {tab === "imagenes" ? (
-          <>
-            <div className="adm-sec">
-              <p className="adm-help">Sube PNG con fondo transparente. Para logos, unos 600 px de ancho bastan.</p>
-            </div>
-            <FieldEditor path="images" value={doc.images} onChange={(v) => update({ ...doc, images: v })} upload={upload} />
-          </>
+          <ImagesPanel images={doc.images} onChange={(v) => update({ ...doc, images: v })} upload={upload} />
         ) : null}
 
         {tab === "previa" ? (
@@ -336,12 +348,14 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
               {versions.map((v) => (
                 <li key={v.id}>
                   <span>{new Date(v.published_at).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })}</span>
-                  <button className="adm-mini" onClick={() => { update(mergeContent(defaults, v.body)); setTab("textos"); }}>Cargar en el editor</button>
+                  <button className="adm-mini" onClick={() => { update(mergeContent(defaults, v.body)); go("textos"); }}>Cargar en el editor</button>
                 </li>
               ))}
             </ul>
           </div>
         ) : null}
+      </div>
+      </div>
       </div>
     </>
   );

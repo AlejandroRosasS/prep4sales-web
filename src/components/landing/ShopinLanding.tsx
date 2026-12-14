@@ -1,10 +1,10 @@
-import type { ShopinPage } from "@/content/defaults";
+import type { Content, ShopinPage } from "@/content/defaults";
 import { ShopinIcon } from "./ShopinIcons";
 
 export const SHOPIN_REQUEST = "/shopin/solicitar";
 
 /** Landing de Shopin en www.prep4sales.com/shopin. Todo empuja a «Quiero mi tienda». */
-export function ShopinLanding({ t }: { t: ShopinPage }) {
+export function ShopinLanding({ t, images }: { t: ShopinPage; images: Content["images"] }) {
   const h = t.hero;
   const req = (origin: string, plan?: string) => `${SHOPIN_REQUEST}?cta=${origin}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}`;
   return (
@@ -28,7 +28,7 @@ export function ShopinLanding({ t }: { t: ShopinPage }) {
               <div className="s-head">
                 <span className="s-brand">{h.storeBrand}</span>
                 <span className="s-nav">{h.storeNav.map((n, i) => <span key={i}>{n}</span>)}</span>
-                <span className="s-cart"><img src="/brand/shopin-cart-on-light.png" alt="" />Carrito <b>2</b></span>
+                <span className="s-cart"><img src={images.shopinCartOnLight} alt="" />Carrito <b>2</b></span>
               </div>
               <div className="s-banner"><small>{h.bannerSmall}</small><b>{h.bannerTitle}</b></div>
               <div className="prods">
@@ -40,7 +40,7 @@ export function ShopinLanding({ t }: { t: ShopinPage }) {
             <div className="phone" aria-hidden="true">
               <div className="phone-in">
                 <div className="notif">
-                  <div className="ttl"><img src="/brand/shopin-cart-on-light.png" alt="" />{h.orderTitle}</div>
+                  <div className="ttl"><img src={images.shopinCartOnLight} alt="" />{h.orderTitle}</div>
                   <p>{h.orderText}</p>
                   <p className="amt">{h.orderAmount}</p>
                   <span className="paid">{h.orderPaid}</span>
@@ -107,7 +107,7 @@ export function ShopinLanding({ t }: { t: ShopinPage }) {
       <section className="band" style={{ paddingBlock: "clamp(40px,6vw,72px)" }}>
         <div className="wrap">
           <div className="cross">
-            <img src="/brand/qoti-wordmark-on-dark.png" alt="Qoti" />
+            <img src={images.qotiOnDark} alt="Qoti" />
             <div><b>{t.cross.title}</b><p className="muted">{t.cross.text}</p></div>
             <a className="btn btn-ghost btn-sm" href="/qoti">{t.cross.cta}</a>
           </div>
@@ -125,7 +125,7 @@ export function ShopinLanding({ t }: { t: ShopinPage }) {
 
       <section className="band">
         <div className="wrap">
-          <div className="cta-band on-dark">
+          <div className="cta-band on-dark" style={{ ["--cart-bg" as string]: `url(${JSON.stringify(images.shopinCartOnDark)})` }}>
             <div><h2>{t.finalCta.title}</h2><p>{t.finalCta.text}</p></div>
             <div className="ctas"><a className="btn btn-cta" href={req("final")} data-cta="shopin-final">{t.cta.main}</a></div>
           </div>
