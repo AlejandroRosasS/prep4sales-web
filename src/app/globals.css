@@ -439,3 +439,7 @@ legend{font-weight:700;font-size:17px;margin-bottom:12px;padding:0}
 .adm-pc-hist li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .adm-pc-hist li>span{flex:1;display:grid;font-size:13px}
 .adm-pc-hist li>span small{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-gsteps{display:grid;gap:6px}
+.adm-gstep{margin:0;padding:8px 12px;border-radius:10px;font-size:14px}
+.adm-gstep.ok{background:#D0FAE5;color:#007A55}
+.adm-gstep.bad{background:#FEF2F2;color:#B4000A}

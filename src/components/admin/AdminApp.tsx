@@ -11,6 +11,7 @@ import { QotiAgenda, QotiCitas, QotiLeads } from "@/components/admin/Qoti";
 import { Toaster, toast } from "@/components/admin/Toast";
 import { ImagesPanel } from "@/components/admin/Images";
 import { PiecesPanel } from "@/components/admin/Pieces";
+import { GooglePanel } from "@/components/admin/GooglePanel";
 import { NavIcon, type IconName } from "@/components/admin/NavIcon";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
@@ -324,6 +325,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
               <p className="adm-help">El título ideal tiene hasta 60 caracteres y la descripción hasta 160. El sitemap (www.prep4sales.com/sitemap.xml) y robots.txt se generan solos. Si apagas la indexación, Google deja de mostrar el sitio.</p>
             </div>
             <FieldEditor path="seo" value={doc.seo} onChange={(v) => update({ ...doc, seo: v })} upload={upload} />
+            <GooglePanel tagId={published.seo.gtmId} dirty={JSON.stringify(doc.seo) !== JSON.stringify(published.seo)} />
           </>
         ) : null}
 
