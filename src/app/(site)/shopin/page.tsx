@@ -15,5 +15,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ShopinPage() {
   const c = await getContent();
-  return <ShopinLanding t={c.shopinPage} images={c.images} />;
+  return <ShopinLanding t={c.shopinPage} images={c.images} pieces={c.pieces} />;
 }

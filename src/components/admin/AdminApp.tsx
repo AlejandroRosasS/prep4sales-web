@@ -10,16 +10,17 @@ import { LivePreview } from "@/components/admin/LivePreview";
 import { QotiAgenda, QotiCitas, QotiLeads } from "@/components/admin/Qoti";
 import { Toaster, toast } from "@/components/admin/Toast";
 import { ImagesPanel } from "@/components/admin/Images";
+import { PiecesPanel } from "@/components/admin/Pieces";
 import { NavIcon, type IconName } from "@/components/admin/NavIcon";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "previa" | "historial";
+type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "ilustraciones" | "previa" | "historial";
 type Version = { id: string; published_at: string; body: unknown };
 
 /** Menú lateral por grupos, como el panel de Shopin. */
 const NAV: { title: string; items: [Tab, string, IconName][] }[] = [
   { title: "", items: [["leads", "Leads", "inbox"], ["qcitas", "Citas Qoti", "calendar"], ["qagenda", "Agenda Qoti", "clock"]] },
-  { title: "Contenido", items: [["textos", "Textos", "type"], ["lqoti", "Landing Qoti", "page"], ["lshopin", "Landing Shopin", "bag"], ["imagenes", "Imágenes", "image"], ["empresa", "Empresa y legales", "scale"]] },
+  { title: "Contenido", items: [["textos", "Textos", "type"], ["lqoti", "Landing Qoti", "page"], ["lshopin", "Landing Shopin", "bag"], ["imagenes", "Imágenes", "image"], ["ilustraciones", "Ilustraciones", "shapes"], ["empresa", "Empresa y legales", "scale"]] },
   { title: "Sitio", items: [["productos", "Productos y menú", "menu"], ["seo", "SEO y Google", "globe"], ["previa", "Vista previa", "eye"], ["historial", "Historial", "history"]] },
 ];
 const TEXT_GROUPS: (keyof Content)[] = ["hero", "qotiBlock", "shopinBlock", "selector", "why", "finalCta", "contact", "footer", "site"];
@@ -328,6 +329,10 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
 
         {tab === "imagenes" ? (
           <ImagesPanel images={doc.images} onChange={(v) => update({ ...doc, images: v })} upload={upload} />
+        ) : null}
+
+        {tab === "ilustraciones" ? (
+          <PiecesPanel sb={sb} pieces={doc.pieces} published={published.pieces} onChange={(v) => update({ ...doc, pieces: v })} />
         ) : null}
 
         {tab === "previa" ? (

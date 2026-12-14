@@ -1,9 +1,10 @@
-import type { QotiPage } from "@/content/defaults";
+import type { Content, QotiPage } from "@/content/defaults";
+import { Piece } from "@/components/Piece";
 import { FlowSteps } from "./FlowSteps";
 import { LandingIcon, type LandingIconName } from "./LandingIcon";
 import { PersonaTabs } from "./PersonaTabs";
 
-type P = { t: QotiPage; demo: string; mark?: string };
+type P = { t: QotiPage; demo: string; mark?: string; pieces?: Partial<Content["pieces"]> };
 
 
 function Check({ className = "ico-check" }: { className?: string }) {
@@ -49,7 +50,7 @@ function Blocks({ t, values }: { t: QotiPage; values: number[] }) {
   );
 }
 
-function Hero({ t, demo, mark }: P) {
+function Hero({ t, demo, mark, pieces = {} }: P) {
   const h = t.hero;
   return (
     <section className="hero" id="producto">
@@ -77,6 +78,7 @@ function Hero({ t, demo, mark }: P) {
           </div>
         </div>
 
+        <Piece html={pieces["qoti-hero"]} title="Ilustración: forecast del supervisor y aprobación">
         <div className="stage" role="img" aria-label={h.stageLabel}>
           <div className="app" aria-hidden="true">
             <div className="app-side">
@@ -131,6 +133,7 @@ function Hero({ t, demo, mark }: P) {
           </div>
           <span className="tag-illus illus-note">{t.illustrativeData}</span>
         </div>
+        </Piece>
       </div>
     </section>
   );
@@ -163,7 +166,7 @@ function Pains({ t, demo }: P) {
   );
 }
 
-function Management({ t, demo }: P) {
+function Management({ t, pieces = {} }: P) {
   const pillars = t.management.pillars;
   const f = pillars.forecast;
   const g = pillars.goals;
@@ -187,6 +190,7 @@ function Management({ t, demo }: P) {
             <p className="muted">{f.text}</p>
             <Points points={f.points} />
           </div>
+          <Piece html={pieces["qoti-forecast"]} title="Ilustración: pronóstico de la cotización">
           <div className="mock">
             <div className="mt">
               <b>{f.mockTitle}</b>
@@ -212,6 +216,7 @@ function Management({ t, demo }: P) {
               <b>{f.month}</b>
             </div>
           </div>
+          </Piece>
         </div>
 
         <div className="pillar rev">
@@ -224,6 +229,7 @@ function Management({ t, demo }: P) {
             <p className="muted">{g.text}</p>
             <Points points={g.points} />
           </div>
+          <Piece html={pieces["qoti-goals"]} title="Ilustración: objetivos del mes">
           <div className="mock">
             <div className="mt">
               <b>{g.mockTitle}</b>
@@ -251,6 +257,7 @@ function Management({ t, demo }: P) {
             </div>
             <p className="muted note-sm">{g.legend}</p>
           </div>
+          </Piece>
         </div>
 
         <div className="pillar">
@@ -263,6 +270,7 @@ function Management({ t, demo }: P) {
             <p className="muted">{a.text}</p>
             <Points points={a.points} />
           </div>
+          <Piece html={pieces["qoti-approvals"]} title="Ilustración: solicitud de aprobación">
           <div className="mock">
             <div className="mt">
               <b>{a.mockTitle}</b>
@@ -288,6 +296,7 @@ function Management({ t, demo }: P) {
             </div>
             <p className="muted note-sm">{a.footnote}</p>
           </div>
+          </Piece>
         </div>
       </div>
     </section>
@@ -398,12 +407,12 @@ function Cards({
 }
 
 /** Landing de Qoti en www.prep4sales.com/qoti. Cada sección empuja a un solo lugar: agendar la demostración. */
-export function QotiLanding({ t, demo, signIn, mark }: P & { signIn: string }) {
+export function QotiLanding({ t, demo, signIn, mark, pieces }: P & { signIn: string }) {
   return (
     <div className="ql ql-page">
-      <Hero t={t} demo={demo} mark={mark} />
+      <Hero t={t} demo={demo} mark={mark} pieces={pieces} />
       <Pains t={t} demo={demo} />
-      <Management t={t} demo={demo} />
+      <Management t={t} demo={demo} pieces={pieces} />
       <VsCrm t={t} demo={demo} />
       <Value t={t} demo={demo} />
       <section className="band dark" id="como-funciona">

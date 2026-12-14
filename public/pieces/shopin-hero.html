@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing Shopin · tienda y celular</title>
+<!-- Ilustración de www.prep4sales.com: «Landing Shopin · tienda y celular» (pieza "shopin-hero").
+     Edita libremente este HTML y su CSS y súbelo en /admin › Ilustraciones.
+     Se muestra aislado (sin JavaScript): usa solo HTML y CSS. Ancho de referencia: 577 px. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--font-manrope:"Manrope";--font-nunito:"Nunito"}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:Manrope,system-ui,sans-serif;color:#002A5C;-webkit-font-smoothing:antialiased}
+[data-wrap]{display:block!important;padding:0!important;margin:0!important;min-height:0!important;max-width:none!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;grid-template-columns:none!important;overflow:visible!important}
+.pieza{padding:12px 16px 40px;box-sizing:border-box}
+</style>
+<style>
+:root { --p4s-navy: #002a5c; --p4s-cyan: #2bc3f9; --p4s-white: #f9f9f9; --p4s-gray-100: #eae7e7; --p4s-gray-700: #555; --p4s-amber: #ffad25; --brand: var(--p4s-navy); --brand-2: var(--p4s-cyan); --cta: var(--p4s-amber); --bg: #fff; --soft: var(--p4s-white); --line: #e3e0e0; --ink: var(--p4s-navy); --muted: #4d6a8d; --success: #007a55; --danger: #e7000b; --r: 16px; --r-sm: 10px; --sh: 0 1px 2px #002a5c0f,0 12px 32px -12px #002a5c38; --max: 1200px; --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0px; }
+@media (prefers-reduced-motion: reduce){
+* { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+}
+img { max-width: 100%; display: block; }
+p { margin: 0px; }
+.wrap { max-width: var(--max); margin: 0px auto; }
+.muted { color: var(--muted); }
+.tag-illus { color: rgb(201, 214, 232); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; display: inline-flex; }
+.hero { background: radial-gradient(900px 460px at 80% 30%,#2bc3f938,transparent 60%),var(--p4s-navy); color: rgb(255, 255, 255); padding: clamp(40px, 6vw, 84px) max(5vw, 18px) clamp(56px, 7vw, 100px); }
+.hero-grid { grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.15fr); align-items: center; gap: clamp(28px, 4vw, 56px); display: grid; }
+@media (max-width: 900px){
+.hero-grid { grid-template-columns: 1fr; }
+}
+.prods { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 22px; display: grid; }
+@media (max-width: 860px){
+.prods { grid-template-columns: 1fr; }
+}
+.sl { --brand: #151515; --brand-2: #555; --cta: #000; --bg: #fff; --soft: #f9f9f9; --line: #eae7e7; --ink: #151515; --muted: #555; --success: #007a55; --danger: #e7000b; --r: 18px; --r-sm: 12px; --sh: 0 1px 2px #0000000d,0 14px 34px -14px #00000040; --max: 1200px; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font-nunito),Nunito,ui-sans-serif,system-ui,sans-serif; overflow-x: clip; }
+.sl * { box-sizing: border-box; min-width: 0px; }
+.sl .hero { color: var(--ink); }
+.sl img { max-width: 100%; display: block; }
+.sl p { margin: 0px; }
+.sl .wrap { max-width: var(--max); margin: 0px auto; }
+.sl .muted { color: var(--muted); }
+.sl .tag-illus { color: var(--muted); border: 1px solid var(--line); background: rgb(255, 255, 255); border-radius: 999px; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; display: inline-flex; }
+.sl .hero { background: radial-gradient(800px 420px at 88% 18%,#eae7e7,transparent 62%),linear-gradient(#fff,var(--soft)); padding: clamp(36px, 6vw, 80px) max(5vw, 18px) clamp(48px, 7vw, 96px); }
+.sl .hero-grid { grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.1fr); align-items: center; gap: clamp(28px, 4vw, 56px); display: grid; }
+@media (max-width: 900px){
+.sl .hero-grid { grid-template-columns: 1fr; }
+}
+.sl .stage { padding: 0px 0px 44px; position: relative; }
+.sl .browser { border: 1px solid var(--line); box-shadow: var(--sh),0 40px 80px -40px #00000073; background: rgb(255, 255, 255); border-radius: 16px; font-size: 12px; overflow: hidden; }
+.sl .b-bar { background: var(--soft); border-bottom: 1px solid var(--line); align-items: center; gap: 10px; padding: 9px 12px; display: flex; }
+.sl .dots { gap: 5px; display: flex; }
+.sl .dots i { background: rgb(214, 211, 211); border-radius: 50%; width: 9px; height: 9px; display: block; }
+.sl .url { border: 1px solid var(--line); color: var(--muted); white-space: nowrap; text-overflow: ellipsis; background: rgb(255, 255, 255); border-radius: 999px; flex: 1 1 0%; padding: 3px 10px; font-size: 11px; overflow: hidden; }
+.sl .s-head { border-bottom: 1px solid var(--line); justify-content: space-between; align-items: center; padding: 12px 16px; display: flex; }
+.sl .s-brand { letter-spacing: 0.02em; font-size: 15px; font-weight: 900; }
+.sl .s-nav { color: var(--muted); gap: 12px; font-weight: 600; display: flex; }
+.sl .s-cart { align-items: center; gap: 6px; font-weight: 800; display: flex; }
+.sl .s-cart img { width: 16px; }
+.sl .s-cart b { color: rgb(255, 255, 255); background: rgb(0, 0, 0); border-radius: 999px; padding: 1px 6px; font-size: 10px; }
+.sl .s-banner { color: rgb(255, 255, 255); background: linear-gradient(120deg, rgb(21, 21, 21), rgb(58, 58, 58)); border-radius: 12px; gap: 4px; margin: 12px 16px 0px; padding: 16px 18px; display: grid; }
+.sl .s-banner b { font-size: 17px; }
+.sl .s-banner small { color: rgb(207, 207, 207); }
+.sl .prods { grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 10px; padding: 12px 16px 16px; display: grid; }
+.sl .prod { gap: 5px; display: grid; }
+.sl .pimg { aspect-ratio: 1 / 1; background: var(--soft); border: 1px solid var(--line); color: rgb(176, 176, 176); border-radius: 10px; place-items: center; font-size: 10px; display: grid; }
+.sl .prod b { font-size: 11.5px; line-height: 1.25; }
+.sl .prod span { font-weight: 800; }
+.sl .prod em { text-align: center; border: 1.5px solid rgb(21, 21, 21); border-radius: 999px; padding: 3px 0px; font-size: 10.5px; font-style: normal; font-weight: 800; }
+.sl .notif { background: rgb(255, 255, 255); border-radius: 12px; gap: 5px; padding: 10px; display: grid; box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px -6px; }
+.sl .notif .ttl { align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; display: flex; }
+.sl .notif .ttl img { width: 14px; }
+.sl .notif .amt { font-variant-numeric: tabular-nums; font-weight: 800; }
+.sl .paid { color: var(--success); background: rgb(208, 250, 229); border-radius: 999px; justify-self: start; padding: 2px 8px; font-size: 10.5px; font-weight: 800; }
+.sl .illus-note { position: absolute; bottom: 4px; left: 0px; }
+@media (max-width: 560px){
+.sl .prods { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.sl .prod:nth-child(n+3), .sl .s-nav { display: none; }
+}
+.sl .phone { background: rgb(0, 0, 0); border-radius: 28px; width: min(40%, 210px); padding: 9px; animation: 6s ease-in-out 0s infinite normal none running sl-float; position: absolute; bottom: -26px; right: -12px; box-shadow: rgba(0, 0, 0, 0.6) 0px 30px 60px -20px; }
+.sl .phone-in { background: var(--soft); border-radius: 20px; gap: 8px; padding: 12px 10px 14px; font-size: 11px; display: grid; }
+@media (max-width: 560px){
+.sl .phone { width: 70%; margin: -26px 0px 0px auto; position: relative; bottom: auto; right: auto; }
+}
+@media (prefers-reduced-motion: reduce){
+.sl .phone { animation: auto ease 0s 1 normal none running none; }
+}
+@keyframes sl-float { 
+  50% { transform: translateY(-8px); }
+}
+</style>
+</head>
+<body>
+<div class="pieza">
+<main id="main" data-wrap><div class="sl" data-wrap><section class="hero" data-wrap><div class="wrap hero-grid" data-wrap><div class="stage" role="img" aria-label="Vista ilustrativa · tienda y montos de ejemplo"><div class="browser" aria-hidden="true"><div class="b-bar"><div class="dots"><i></i><i></i><i></i></div><span class="url">tutienda.com</span></div><div class="s-head"><span class="s-brand">TU MARCA</span><span class="s-nav"><span>Novedades</span><span>Catálogo</span><span>Contacto</span></span><span class="s-cart"><img src="https://www.prep4sales.com/brand/shopin-cart-on-light.png" alt="">Carrito <b>2</b></span></div><div class="s-banner"><small>Colección nueva</small><b>Tu banner con tu marca</b></div><div class="prods"><div class="prod"><div class="pimg">Foto</div><b>Producto destacado</b><span>S/ 89.90</span><em>Agregar</em></div><div class="prod"><div class="pimg">Foto</div><b>Producto nuevo</b><span>S/ 49.90</span><em>Agregar</em></div><div class="prod"><div class="pimg">Foto</div><b>Más vendido</b><span>S/ 129.00</span><em>Agregar</em></div><div class="prod"><div class="pimg">Foto</div><b>Edición limitada</b><span>S/ 64.50</span><em>Agregar</em></div></div></div><div class="phone" aria-hidden="true"><div class="phone-in"><div class="notif"><div class="ttl"><img src="https://www.prep4sales.com/brand/shopin-cart-on-light.png" alt="">Nuevo pedido</div><p>Pedido #1048 · 2 productos</p><p class="amt">S/ 189.80</p><span class="paid">Pagado con tarjeta</span></div><div class="notif"><p><b>Margen del mes</b></p><p class="amt">38 %</p><p class="muted">Stock bajo en «Más vendido»: quedan 3</p></div></div></div><span class="tag-illus illus-note">Vista ilustrativa · tienda y montos de ejemplo</span></div></div></section></div></main>
+</div>
+</body>
+</html>

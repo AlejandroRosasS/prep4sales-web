@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckList, Icon } from "@/components/Icons";
 import { Selector } from "@/components/Selector";
 import { productHref, type Content } from "@/content/defaults";
+import { Piece } from "@/components/Piece";
 
 /** Portada completa. La usan la página pública (contenido publicado) y la vista previa del panel (borrador). */
 export function HomeView({ c }: { c: Content }) {
@@ -50,6 +51,7 @@ export function HomeView({ c }: { c: Content }) {
               <Link className="lnk" href="/qoti">{products.qoti.pageLabel}</Link>
             </div>
           </div>
+          <Piece html={c.pieces["home-qoti"]} title="Ilustración: forecast de Qoti">
           <div className="pb-pic">
             <div className="win q" aria-hidden="true">
               <div className="win-top"><img src={images.qotiOnDark} alt="" /><small>Forecast del equipo · este mes</small></div>
@@ -69,6 +71,7 @@ export function HomeView({ c }: { c: Content }) {
             </div>
             <span className="tag-illus">Vista ilustrativa · datos de ejemplo</span>
           </div>
+          </Piece>
         </div>
       </section>
 
@@ -95,6 +98,7 @@ export function HomeView({ c }: { c: Content }) {
               <Link className="lnk" href="/shopin">{products.shopin.pageLabel}</Link>
             </div>
           </div>
+          <Piece html={c.pieces["home-shopin"]} title="Ilustración: negocio en Shopin">
           <div className="pb-pic">
             <div className="win sp" aria-hidden="true">
               <div className="win-top"><img src={images.shopinOnLight} alt="" /><small>Tu negocio · este mes</small></div>
@@ -111,6 +115,7 @@ export function HomeView({ c }: { c: Content }) {
             </div>
             <span className="tag-illus">Vista ilustrativa · datos de ejemplo</span>
           </div>
+          </Piece>
         </div>
       </section>
 

@@ -1,10 +1,11 @@
 import type { Content, ShopinPage } from "@/content/defaults";
 import { ShopinIcon } from "./ShopinIcons";
+import { Piece } from "@/components/Piece";
 
 export const SHOPIN_REQUEST = "/shopin/solicitar";
 
 /** Landing de Shopin en www.prep4sales.com/shopin. Todo empuja a «Quiero mi tienda». */
-export function ShopinLanding({ t, images }: { t: ShopinPage; images: Content["images"] }) {
+export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; images: Content["images"]; pieces?: Partial<Content["pieces"]> }) {
   const h = t.hero;
   const req = (origin: string, plan?: string) => `${SHOPIN_REQUEST}?cta=${origin}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}`;
   return (
@@ -22,6 +23,7 @@ export function ShopinLanding({ t, images }: { t: ShopinPage; images: Content["i
               {h.reassure.map((r, i) => <span key={i}><ShopinIcon name="check" width={2.4} />{r}</span>)}
             </div>
           </div>
+          <Piece html={pieces["shopin-hero"]} title="Ilustración: tienda y celular">
           <div className="stage" role="img" aria-label={h.illustrative}>
             <div className="browser" aria-hidden="true">
               <div className="b-bar"><div className="dots"><i /><i /><i /></div><span className="url">{h.storeUrl}</span></div>
@@ -50,6 +52,7 @@ export function ShopinLanding({ t, images }: { t: ShopinPage; images: Content["i
             </div>
             <span className="tag-illus illus-note">{h.illustrative}</span>
           </div>
+          </Piece>
         </div>
       </section>
 

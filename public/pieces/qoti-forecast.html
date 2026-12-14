@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing Qoti · pronóstico de la cotización</title>
+<!-- Ilustración de www.prep4sales.com: «Landing Qoti · pronóstico de la cotización» (pieza "qoti-forecast").
+     Edita libremente este HTML y su CSS y súbelo en /admin › Ilustraciones.
+     Se muestra aislado (sin JavaScript): usa solo HTML y CSS. Ancho de referencia: 570 px. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--font-manrope:"Manrope";--font-nunito:"Nunito"}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:Manrope,system-ui,sans-serif;color:#002A5C;-webkit-font-smoothing:antialiased}
+[data-wrap]{display:block!important;padding:0!important;margin:0!important;min-height:0!important;max-width:none!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;grid-template-columns:none!important;overflow:visible!important}
+.pieza{padding:12px 16px 40px;box-sizing:border-box}
+</style>
+<style>
+:root { --p4s-navy: #002a5c; --p4s-cyan: #2bc3f9; --p4s-white: #f9f9f9; --p4s-gray-100: #eae7e7; --p4s-gray-700: #555; --p4s-amber: #ffad25; --brand: var(--p4s-navy); --brand-2: var(--p4s-cyan); --cta: var(--p4s-amber); --bg: #fff; --soft: var(--p4s-white); --line: #e3e0e0; --ink: var(--p4s-navy); --muted: #4d6a8d; --success: #007a55; --danger: #e7000b; --r: 16px; --r-sm: 10px; --sh: 0 1px 2px #002a5c0f,0 12px 32px -12px #002a5c38; --max: 1200px; --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0px; }
+@media (prefers-reduced-motion: reduce){
+* { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+}
+.wrap { max-width: var(--max); margin: 0px auto; }
+.band { padding: clamp(56px, 8vw, 112px) max(5vw, 18px); }
+.tag-illus { color: rgb(201, 214, 232); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; display: inline-flex; }
+.blocks { grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 5px; display: grid; }
+.blk { background: rgba(234, 231, 231, 0.5); border: 1px dashed rgb(199, 208, 219); border-radius: 7px; padding: 5px 6px; }
+.blk small { color: var(--muted); white-space: nowrap; text-overflow: ellipsis; font-size: 9.5px; display: block; overflow: hidden; }
+.blk b { font-size: 12px; }
+.blk.sum { background: rgba(255, 173, 37, 0.15); border: 1px solid rgba(0, 42, 92, 0.25); }
+@media (max-width: 560px){
+.blocks { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+.blk:nth-child(n+4) { display: none; }
+}
+.opts { gap: 10px; display: grid; }
+@media print{
+.band { padding: 0px; }
+}
+.ql { --p4s-navy: #002a5c; --p4s-cyan: #2bc3f9; --p4s-white: #f9f9f9; --p4s-gray-100: #eae7e7; --p4s-amber: #ffad25; --brand: var(--p4s-navy); --brand-2: var(--p4s-cyan); --cta: var(--p4s-amber); --bg: #fff; --soft: var(--p4s-white); --line: #e3e0e0; --ink: var(--p4s-navy); --muted: #4d6a8d; --accent-ink: #0b7fae; --success: #007a55; --danger: #e7000b; --r: 16px; --r-sm: 10px; --sh: 0 1px 2px #002a5c0f, 0 12px 32px -12px #002a5c38; --max: 1200px; background: var(--bg); color: var(--ink); flex-direction: column; min-height: 100vh; font-size: 16px; line-height: 1.6; display: flex; overflow-x: clip; }
+.ql *, .ql ::before, .ql ::after { box-sizing: border-box; min-width: 0px; }
+.ql .wrap { max-width: var(--max); margin: 0px auto; }
+.ql .band { padding: clamp(56px, 8vw, 112px) max(5vw, 18px); }
+.ql .tag-illus { color: var(--muted); border: 1px solid var(--line); background: rgb(255, 255, 255); border-radius: 999px; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; display: inline-flex; }
+.ql .blocks { grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 6px; display: grid; }
+.ql .blk { background: rgba(234, 231, 231, 0.5); border: 1px dashed rgb(199, 208, 219); border-radius: 8px; padding: 6px 8px; }
+.ql .blk small { color: var(--muted); white-space: nowrap; font-size: 10px; display: block; }
+.ql .blk b { font-variant-numeric: tabular-nums; font-size: 13px; }
+.ql .blk.sum { background: rgba(255, 173, 37, 0.15); border: 1px solid rgba(0, 42, 92, 0.25); }
+@media (max-width: 520px){
+.ql .blocks { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+.ql .blk:nth-child(n+4) { display: none; }
+}
+.ql .pillar { grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.1fr); align-items: center; gap: clamp(28px, 5vw, 72px); padding-block: clamp(28px, 4vw, 48px); display: grid; }
+.ql .mock { border: 1px solid var(--line); box-shadow: var(--sh); background: rgb(255, 255, 255); border-radius: 16px; gap: 12px; padding: 16px; font-size: 13px; display: grid; }
+.ql .mock .mt { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; display: flex; }
+.ql .mock .mt b { font-size: 15px; }
+.ql .ask { border: 1px solid var(--line); border-radius: 12px; gap: 8px; padding: 12px; display: grid; }
+.ql .ask .q { font-weight: 600; }
+.ql .opts { flex-wrap: wrap; gap: 6px; display: flex; }
+.ql .opts span { border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+.ql .opts span.on { background: var(--p4s-navy); border-color: var(--p4s-navy); color: rgb(255, 255, 255); }
+.ql .fld { border: 1px solid var(--line); border-radius: 10px; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; font-size: 14px; display: flex; }
+.ql .fld small { color: var(--muted); font-size: 13px; }
+.ql .fld b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 900px){
+.ql .pillar, .ql .pillar.rev { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce){
+.ql *, .ql ::before, .ql ::after { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+}
+.ql.ql-page { min-height: 0px; display: block; }
+</style>
+</head>
+<body>
+<div class="pieza">
+<main id="main" data-wrap><div class="ql ql-page" data-wrap><section id="gestion" class="band" data-wrap><div class="wrap" data-wrap><div class="pillar" data-wrap><div class="mock"><div class="mt"><b>Pronóstico de la cotización</b><span class="tag-illus">Vista ilustrativa</span></div><div class="ask"><span class="q">¿Cuándo la cierras?</span><div class="opts"><span class="on">Compromiso · Cierro este mes</span><span>Apuesta · Quizás la cierro este mes</span><span>Más adelante</span></div><div class="fld"><small>Nota</small><b>Firma el gerente el jueves</b></div></div><div class="blocks"><div class="blk sum"><small>Ganadas</small><b>4</b></div><div class="blk sum"><small>Compromisos</small><b>3</b></div><div class="blk"><small>Apuestas</small><b>2</b></div><div class="blk"><small>Tanque</small><b>8</b></div><div class="blk"><small>Frías</small><b>1</b></div></div><div class="fld"><small>Número del mes</small><b>7 de 10 unidades</b></div></div></div></div></section></div></main>
+</div>
+</body>
+</html>

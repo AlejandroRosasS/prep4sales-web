@@ -151,6 +151,16 @@ export const defaults = {
     complaintsLabel: "Libro de reclamaciones",
     paymentNote: "Pagos con tarjeta procesados de forma segura por Culqi",
   },
+  // Ilustraciones de la web: vacío = la original; si no, el HTML + CSS subido en /admin › Ilustraciones.
+  pieces: {
+    "home-qoti": "",
+    "home-shopin": "",
+    "qoti-hero": "",
+    "qoti-forecast": "",
+    "qoti-goals": "",
+    "qoti-approvals": "",
+    "shopin-hero": "",
+  },
   company: companyDefaults,
   legal: legalDefaults,
   qotiPage: {
@@ -170,6 +180,7 @@ export function absUrl(src: string) {
 }
 export type QotiPage = Content["qotiPage"];
 export type ShopinPage = Content["shopinPage"];
+export type PieceKey = keyof Content["pieces"];
 
 /** Mezcla lo publicado sobre los defaults: objetos se mezclan por clave; arrays y valores se reemplazan si el tipo coincide. */
 export function mergeContent<T>(base: T, over: unknown): T {

@@ -28,3 +28,9 @@ npm run dev
 
 - `/terminos`, `/cancelacion-y-reembolsos` y `/privacidad` salen de `legal` en `src/content/defaults.ts` (textos en `src/content/legal.ts`) y se editan en /admin. Los datos de la empresa (razón social, RUC, dirección, teléfono, horario) están en `company` y aparecen en el pie, en Contacto y en los textos vía `{legalName}`, `{ruc}`, `{address}`, `{email}`, `{phone}`, `{hours}` y `{shopinPlans}`.
 - `/libro-de-reclamaciones`: la hoja se registra con número correlativo del año (`000001-2026`) en `web_complaints` del Supabase compartido mediante `web_file_complaint()` (`supabase/web_complaints.sql`), llega por correo a `COMPLAINTS_TO` (o `CONTACT_TO`) y se envía copia al consumidor. Plazo de respuesta: 15 días hábiles.
+
+## Ilustraciones (/admin › Ilustraciones)
+
+Las ilustraciones de la portada y de las landings (ventanas de Qoti y Shopin, forecast, objetivos, aprobaciones, tienda) se pueden reemplazar desde el panel por un HTML + CSS propio. La versión subida se guarda en `web_piece_versions` (historial, solo editores) y la activa va en `pieces` del contenido publicado; la web la muestra en un iframe aislado sin JavaScript. Vacío = la ilustración original en React.
+
+`public/pieces/*.html` son las originales para descargar. Si cambias una ilustración en el código, regenéralas con el sitio corriendo: `npm run build && npx next start -p 3000` y en otra terminal `node scripts/extract-pieces.js` (usa Playwright).
