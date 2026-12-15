@@ -455,7 +455,8 @@ legend{font-weight:700;font-size:17px;margin-bottom:12px;padding:0}
 .seo-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
 .seo-kpi .l{font-size:13px;color:var(--muted)}
 .seo-kpi .v{font-size:26px;font-weight:800}
-.seo-kpi .s{font-size:12.5px;color:var(--muted)}
+.seo-kpi .seo-kpi-sub{font-size:12px;color:var(--muted);border:0;background:none;padding:0;border-radius:0}
+.seo-kpi .seo-kpi-sub .seo-d{font-size:12px}
 .seo-d{font-weight:700;color:var(--muted);font-size:12.5px}
 .seo-d.up{color:var(--success)}
 .seo-d.down{color:#B42318}
