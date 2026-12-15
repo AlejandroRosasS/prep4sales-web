@@ -143,7 +143,7 @@ function Kpi({ label, value, d, sub }: { label: string; value: string; d?: { tex
     <div className="seo-kpi">
       <span className="l">{label}</span>
       <span className="v">{value}</span>
-      <span className="s">{d ? <><Delta d={d} /> vs. período anterior</> : null}{d && sub ? " · " : null}{sub}</span>
+      {d || sub ? <span className="seo-kpi-sub">{d ? <><Delta d={d} /> vs. período anterior</> : null}{d && sub ? " · " : null}{sub}</span> : null}
     </div>
   );
 }
