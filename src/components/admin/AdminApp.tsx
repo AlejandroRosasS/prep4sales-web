@@ -12,16 +12,18 @@ import { Toaster, toast } from "@/components/admin/Toast";
 import { ImagesPanel } from "@/components/admin/Images";
 import { PiecesPanel } from "@/components/admin/Pieces";
 import { GooglePanel } from "@/components/admin/GooglePanel";
+import { SeoProduct } from "@/components/admin/SeoProduct";
 import { NavIcon, type IconName } from "@/components/admin/NavIcon";
 
 type Phase = "loading" | "login" | "mfa" | "denied" | "ready";
-type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "ilustraciones" | "previa" | "historial";
+type Tab = "leads" | "qcitas" | "qagenda" | "textos" | "lqoti" | "lshopin" | "empresa" | "productos" | "seo" | "imagenes" | "ilustraciones" | "previa" | "historial" | "gqoti" | "gshopin";
 type Version = { id: string; published_at: string; body: unknown };
 
 /** Menú lateral por grupos, como el panel de Shopin. */
 const NAV: { title: string; items: [Tab, string, IconName][] }[] = [
   { title: "", items: [["leads", "Leads", "inbox"], ["qcitas", "Citas Qoti", "calendar"], ["qagenda", "Agenda Qoti", "clock"]] },
   { title: "Contenido", items: [["textos", "Textos", "type"], ["lqoti", "Landing Qoti", "page"], ["lshopin", "Landing Shopin", "bag"], ["imagenes", "Imágenes", "image"], ["ilustraciones", "Ilustraciones", "shapes"], ["empresa", "Empresa y legales", "scale"]] },
+  { title: "Google por producto", items: [["gqoti", "Qoti en Google", "chart"], ["gshopin", "Shopin en Google", "chart"]] },
   { title: "Sitio", items: [["productos", "Productos y menú", "menu"], ["seo", "SEO y Google", "globe"], ["previa", "Vista previa", "eye"], ["historial", "Historial", "history"]] },
 ];
 const TEXT_GROUPS: (keyof Content)[] = ["hero", "qotiBlock", "shopinBlock", "selector", "why", "finalCta", "contact", "footer", "site"];
@@ -328,6 +330,8 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
             <GooglePanel tagId={published.seo.gtmId} dirty={JSON.stringify(doc.seo) !== JSON.stringify(published.seo)} />
           </>
         ) : null}
+
+        {tab === "gqoti" || tab === "gshopin" ? <SeoProduct key={tab} sb={sb} product={tab === "gqoti" ? "qoti" : "shopin"} onEdit={go} /> : null}
 
         {tab === "imagenes" ? (
           <ImagesPanel images={doc.images} onChange={(v) => update({ ...doc, images: v })} upload={upload} />
