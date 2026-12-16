@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { bingGet, pick } from "@/lib/seo/bing";
 
 /**
  * Google por producto · enlaces (solo servidor: cron semanal y botón «Medir enlaces ahora»).
@@ -11,39 +12,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 type Db = SupabaseClient;
 export type LinksLine = { product: string; result: string };
 
-const BING = "https://ssl.bing.com/webmaster/api.svc/json";
 const BING_PAGES = 5;
 const DETAIL_PAGES = 5;
 const EVERY_MS = 6 * 86_400_000;
 
-/** La API de Bing responde { d: … } con nombres en PascalCase; se lee sin depender de mayúsculas. */
-const pick = (o: unknown, k: string): unknown => {
-  if (!o || typeof o !== "object") return undefined;
-  const hit = Object.keys(o).find((x) => x.toLowerCase() === k.toLowerCase());
-  return hit ? (o as Record<string, unknown>)[hit] : undefined;
-};
-
-async function bingGet(apiKey: string, method: string, params: Record<string, string>): Promise<{ ok: true; d: unknown } | { ok: false; error: string }> {
-  const q = new URLSearchParams({ ...params, apikey: apiKey });
-  try {
-    const res = await fetch(`${BING}/${method}?${q}`, { cache: "no-store", signal: AbortSignal.timeout(20_000) });
-    const text = await res.text();
-    let j: unknown = {};
-    try {
-      j = text ? JSON.parse(text) : {};
-    } catch {
-      j = { Message: text.slice(0, 200) };
-    }
-    if (!res.ok) return { ok: false, error: String(pick(j, "Message") ?? `Bing respondió ${res.status}`) };
-    return { ok: true, d: pick(j, "d") ?? j };
-  } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : "Bing no respondió." };
-  }
-}
-
 /** Sitios de prep4sales.com verificados en la cuenta de Bing. */
 async function bingSites(apiKey: string): Promise<{ ok: true; sites: string[] } | { ok: false; error: string }> {
-  const r = await bingGet(apiKey, "GetUserSites", {});
+  const r = await bingGet(apiKey, "GetUserSites");
   if (!r.ok) return r;
   const list = Array.isArray(r.d) ? r.d : [];
   const sites = list

@@ -12,6 +12,7 @@ import { Toaster, toast } from "@/components/admin/Toast";
 import { ImagesPanel } from "@/components/admin/Images";
 import { PiecesPanel } from "@/components/admin/Pieces";
 import { GooglePanel } from "@/components/admin/GooglePanel";
+import { BingPanel } from "@/components/admin/BingPanel";
 import { SeoProduct } from "@/components/admin/SeoProduct";
 import { NavIcon, type IconName } from "@/components/admin/NavIcon";
 
@@ -328,6 +329,11 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
             </div>
             <FieldEditor path="seo" value={doc.seo} onChange={(v) => update({ ...doc, seo: v })} upload={upload} />
             <GooglePanel tagId={published.seo.gtmId} dirty={JSON.stringify(doc.seo) !== JSON.stringify(published.seo)} />
+            <BingPanel onCode={(code) => {
+              // El servidor ya lo guardó en lo publicado y en el borrador: se refleja aquí sin marcar cambios.
+              setPublished((p) => ({ ...p, seo: { ...p.seo, bingVerification: code } }));
+              setDoc((d) => ({ ...d, seo: { ...d.seo, bingVerification: code } }));
+            }} />
           </>
         ) : null}
 

@@ -10,6 +10,7 @@ const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800",
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getContent();
   const gsv = c.seo.googleVerification || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bing = c.seo.bingVerification.trim();
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: c.seo.title, template: "%s | Prep4Sales" },
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", siteName: c.site.name, locale: "es_PE", url: "/", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
     twitter: { card: "summary_large_image", title: c.seo.title, description: c.seo.description, images: [c.images.ogImage] },
     ...(c.seo.indexing ? {} : { robots: { index: false, follow: false } }),
-    ...(gsv ? { verification: { google: gsv } } : {}),
+    ...(gsv || bing ? { verification: { ...(gsv ? { google: gsv } : {}), ...(bing ? { other: { "msvalidate.01": bing } } : {}) } } : {}),
   };
 }
 

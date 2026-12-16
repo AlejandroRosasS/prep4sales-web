@@ -2,6 +2,7 @@
   "framework": "nextjs",
   "crons": [
     { "path": "/api/cron/seo", "schedule": "0 11 * * *" },
-    { "path": "/api/cron/seo-weekly", "schedule": "0 12 * * 1" }
+    { "path": "/api/cron/seo-weekly", "schedule": "0 12 * * 1" },
+    { "path": "/api/cron/indexnow", "schedule": "20 * * * *" }
   ]
 }
