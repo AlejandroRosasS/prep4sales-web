@@ -499,10 +499,12 @@ legend{font-weight:700;font-size:17px;margin-bottom:12px;padding:0}
 .adm :where(label,.lbl):where(:not(:is(.adm-live-page,.adm-prev) *)){font-size:13px}
 .adm :where(input,select,textarea):where(:not(:is(.adm-live-page,.adm-prev) *)){font-size:14px;min-height:44px;padding:10px 12px}
 .adm :where(textarea):where(:not(:is(.adm-live-page,.adm-prev) *)){min-height:88px}
-.adm :where(.btn):where(:not(:is(.adm-live-page,.adm-prev) *)){min-height:44px;padding:0 16px;font-size:14px}
-.adm :where(.btn-sm):where(:not(:is(.adm-live-page,.adm-prev) *)){min-height:36px;padding:0 12px;font-size:13px}
+.adm :where(.btn):where(:not(:is(.adm-live-page,.adm-prev) *)){min-height:44px;padding:0 16px;font-size:14px;border-radius:10px}
+.adm :where(.btn-sm):where(:not(:is(.adm-live-page,.adm-prev) *)){min-height:36px;padding:0 12px;font-size:13px;border-radius:8px}
 .adm-side button{font-size:14px}
 .adm-side-t{font-size:11px}
 .adm-tabs button,.seo-tabs button{font-size:13px}
+/* Botones del /admin con esquinas como Shopin (10 px; pestañas 8 px). Los CTA redondos de la web pública no cambian. */
+.adm-tabs button,.seo-tabs button,.seo-seg button{border-radius:8px}
 .adm-gstep,.adm-msg{font-size:13.5px}
 .seo-kpi .v{font-size:24px}
