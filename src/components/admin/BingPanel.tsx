@@ -85,7 +85,7 @@ export function BingPanel({ onCode }: { onCode: (code: string) => void }) {
         ))}
       </div>
       <div>
-        <button type="button" className="btn btn-primary" onClick={run} disabled={busy}>{busy ? "Configurando…" : "Configurar Bing automáticamente"}</button>
+        <button type="button" className="btn btn-navy" onClick={run} disabled={busy}>{busy ? "Configurando…" : "Configurar Bing automáticamente"}</button>
       </div>
       {res ? (
         // Arriba está el estado; aquí solo lo que falló en este toque, o una línea si todo salió bien.

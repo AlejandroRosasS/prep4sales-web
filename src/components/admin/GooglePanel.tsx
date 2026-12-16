@@ -23,7 +23,7 @@ export function GooglePanel({ tagId, dirty }: { tagId: string; dirty: boolean })
       </p>
       {dirty ? <p className="adm-help">Publica primero los cambios de esta pestaña.</p> : null}
       <div>
-        <button type="button" className="btn btn-primary" onClick={run} disabled={busy}>{busy ? "Configurando…" : "Configurar Google"}</button>
+        <button type="button" className="btn btn-navy" onClick={run} disabled={busy}>{busy ? "Configurando…" : "Configurar Google"}</button>
       </div>
       {res ? (
         <div className="adm-gsteps">
