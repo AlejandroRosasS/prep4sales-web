@@ -38,6 +38,7 @@ export function BingPanel({ onCode }: { onCode: (code: string) => void }) {
       setRes(r);
       if (r.code) onCode(r.code);
       if (r.state) setBing(r.state);
+      await load();
     } catch {
       setRes({ ok: false, steps: [], error: "No se pudo completar. Intenta de nuevo." });
     }
@@ -87,13 +88,18 @@ export function BingPanel({ onCode }: { onCode: (code: string) => void }) {
         <button type="button" className="btn btn-primary" onClick={run} disabled={busy}>{busy ? "Configurando…" : "Configurar Bing automáticamente"}</button>
       </div>
       {res ? (
+        // Arriba está el estado; aquí solo lo que falló en este toque, o una línea si todo salió bien.
         <div className="adm-gsteps">
           {res.error ? <p className="adm-gstep bad">{res.error}</p> : null}
-          {res.steps.map((s) => (
-            <p key={s.label} className={`adm-gstep ${s.ok ? "ok" : "bad"}`}>
-              <b>{s.ok ? "✓" : "✗"} {s.label}</b>{s.detail ? ` · ${s.detail}` : ""}
-            </p>
-          ))}
+          {res.ok ? (
+            <p className="adm-gstep ok"><b>✓ Listo.</b> {res.steps.at(-1)?.detail ?? ""}</p>
+          ) : (
+            res.steps.filter((s) => !s.ok).map((s) => (
+              <p key={s.label} className="adm-gstep bad">
+                <b>✗ {s.label}</b>{s.detail ? ` · ${s.detail}` : ""}
+              </p>
+            ))
+          )}
         </div>
       ) : null}
     </div>
