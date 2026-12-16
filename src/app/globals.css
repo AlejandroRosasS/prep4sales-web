@@ -478,4 +478,13 @@ legend{font-weight:700;font-size:17px;margin-bottom:12px;padding:0}
 .seo-link{background:none;border:0;padding:0;color:#0b7fae;font:inherit;cursor:pointer;text-decoration:underline}
 .seo-reco{gap:8px}
 .seo-reco .adm-badge{justify-self:start}
+.seo-g{font-weight:700;border-radius:999px;padding:1px 9px;font-size:12.5px;background:#EAE7E7;color:#334a66;white-space:nowrap}
+.seo-g-good{background:#D0FAE5;color:var(--success)}
+.seo-g-mid{background:#fff3dc;color:#7a5200}
+.seo-g-bad{background:#FFE2E2;color:#9F0712}
+.seo-list{list-style:none;margin:0;padding:0;display:grid;font-size:14px}
+.seo-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.seo-step{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.seo-step p{margin:0 0 0 26px}
+.seo-step.done b{color:var(--muted);text-decoration:line-through}
 @media (max-width:700px){.seo-tr{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));font-size:13px}}

@@ -28,6 +28,7 @@ import {
   type SeoReport,
 } from "@/lib/seo/report";
 import { toast } from "@/components/admin/Toast";
+import { LinksView, PresenceView, SpeedView } from "@/components/admin/SeoExtras";
 
 /**
  * Google por producto (/admin › Google › Qoti | Shopin). Las vistas de la Inteligencia SEO de Shopin
@@ -36,10 +37,15 @@ import { toast } from "@/components/admin/Toast";
  * clave y su propiedad de GA4.
  */
 
-type View = "resumen" | "kw" | "mejorar" | "ga" | "ajustes";
-const VIEWS: [View, string][] = [["resumen", "Resumen"], ["kw", "Palabras clave"], ["mejorar", "Qué mejorar"], ["ga", "Visitas y leads (GA4)"], ["ajustes", "Ajustes"]];
+type View = "resumen" | "kw" | "mejorar" | "ga" | "velocidad" | "enlaces" | "presencia" | "ajustes";
+const VIEWS: [View, string][] = [
+  ["resumen", "Resumen"], ["kw", "Palabras clave"], ["mejorar", "Qué mejorar"], ["ga", "Visitas y leads (GA4)"],
+  ["velocidad", "Velocidad"], ["enlaces", "Enlaces"], ["presencia", "Presencia comercial"], ["ajustes", "Ajustes"],
+];
+/** Vistas que no dependen del período elegido. */
+const NO_PERIOD: View[] = ["ajustes", "kw", "velocidad", "enlaces", "presencia"];
 
-export function SeoProduct({ sb, product, onEdit }: { sb: SupabaseClient; product: string; onEdit: (tab: "seo" | "lqoti" | "lshopin" | "textos") => void }) {
+export function SeoProduct({ sb, product, presence, onEdit }: { sb: SupabaseClient; product: string; presence: unknown; onEdit: (tab: "seo" | "lqoti" | "lshopin" | "textos" | "productos") => void }) {
   const [view, setView] = useState<View>("resumen");
   const [days, setDays] = useState(28);
   const [r, setR] = useState<SeoReport | null>(null);
@@ -101,7 +107,7 @@ export function SeoProduct({ sb, product, onEdit }: { sb: SupabaseClient; produc
             </button>
           ))}
         </nav>
-        {view !== "ajustes" && view !== "kw" ? (
+        {!NO_PERIOD.includes(view) ? (
           <div className="seo-seg" role="group" aria-label="Período">
             {PERIODS.map((x) => (
               <button key={x.days} aria-pressed={days === x.days} onClick={() => setDays(x.days)}>{x.label}</button>
@@ -116,6 +122,9 @@ export function SeoProduct({ sb, product, onEdit }: { sb: SupabaseClient; produc
       {r && view === "kw" ? <Keywords sb={sb} r={r} product={product} reload={load} /> : null}
       {r && view === "mejorar" ? <Improve sb={sb} r={r} product={product} insights={insights} reload={load} onEdit={edit} /> : null}
       {view === "ga" ? <GaView ga={ga} p={p ?? null} onSettings={() => setView("ajustes")} /> : null}
+      {view === "velocidad" ? <SpeedView sb={sb} product={product} /> : null}
+      {r && view === "enlaces" ? <LinksView sb={sb} product={product} name={p?.name ?? product} recos={r.recos} reload={load} /> : null}
+      {view === "presencia" ? <PresenceView name={p?.name ?? product} raw={presence} onEdit={() => onEdit("productos")} /> : null}
       {p && view === "ajustes" ? <Settings sb={sb} p={p} reload={load} /> : null}
     </div>
   );

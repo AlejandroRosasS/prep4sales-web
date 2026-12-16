@@ -7,6 +7,10 @@ export const LABELS: Record<string, string> = {
   why: "Por qué Prep4Sales", finalCta: "Llamado final", contact: "Página de contacto", footer: "Pie de página",
   company: "Datos de la empresa (legales)", legal: "Páginas legales", "legal.terms": "Términos y condiciones",
   "legal.cancellation": "Cancelación y reembolsos", "legal.privacy": "Política de privacidad",
+  presence: "Presencia comercial (lo que Google entiende de cómo vende)",
+  "presence.mode": "Modo: online (todo por internet) u home (también visita al cliente)",
+  "presence.country": "País (código de 2 letras, por ejemplo PE)", "presence.city": "Ciudad base",
+  "presence.coverage": "Cobertura: country (todo el país) o city (solo la ciudad)", "presence.areas": "Zonas o países extra que atiende",
   // campos comunes
   name: "Nombre", slogan: "Eslogan", email: "Correo de contacto",
   title: "Título", titleSub: "Título (segunda línea, celeste)", lead: "Párrafo", kicker: "Antetítulo", text: "Texto",
@@ -51,6 +55,8 @@ export const LIMITS: Record<string, number> = {
 };
 
 export function labelFor(path: string) {
-  const key = path.split(".").pop() ?? path;
-  return LABELS[path] ?? LABELS[key] ?? key;
+  const parts = path.split(".");
+  const key = parts.pop() ?? path;
+  const parent = parts.pop();
+  return LABELS[path] ?? (parent ? LABELS[`${parent}.${key}`] : undefined) ?? LABELS[key] ?? key;
 }
