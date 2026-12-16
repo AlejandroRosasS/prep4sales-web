@@ -35,6 +35,7 @@ export const LABELS: Record<string, string> = {
   ctaLabel: "Texto del botón", ctaHref: "Destino del botón",
   "seo.title": "Título de la portada en Google", "seo.description": "Descripción de la portada en Google",
   indexing: "Permitir que Google indexe el sitio", googleVerification: "Código de verificación de Google Search Console",
+  bingVerification: "Código de verificación de Bing (msvalidate.01; lo llena «Configurar Bing automáticamente»)",
   gtmId: "ID de Google Tag Manager o etiqueta de Google (GTM-XXXX o G-XXXX)", contactTitle: "Título de Contacto en Google", contactDescription: "Descripción de Contacto en Google",
   logoOnDark: "Logo Prep4Sales (sobre azul)", qotiOnDark: "Logo Qoti (sobre azul)", qotiOnLight: "Logo Qoti (sobre blanco)", shopinOnLight: "Logo Shopin (sobre blanco)",
   qWhat: "Pregunta 1", qWhatPhysical: "Opción: productos físicos", qWhatSubscription: "Opción: suscripciones", qWhatProject: "Opción: proyectos",

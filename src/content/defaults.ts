@@ -21,6 +21,7 @@ export const defaults = {
       "Prep4Sales crea software comercial para Latinoamérica: Qoti para gestionar ventas complejas y cotizaciones, y Shopin para vender productos con tienda online, inventario y margen.",
     indexing: true,
     googleVerification: "",
+    bingVerification: "",
     gtmId: "",
     contactTitle: "Contacto",
     contactDescription:
