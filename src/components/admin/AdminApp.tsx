@@ -315,7 +315,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
         {tab === "productos" ? (
           <>
             <div className="adm-sec">
-              <p className="adm-help">El menú lleva a la landing de cada producto (www.prep4sales.com/qoti y /shopin). Aquí defines los botones de los bloques Qoti y Shopin de la portada; los textos de cada landing están en sus pestañas.</p>
+              <p className="adm-help">El menú lleva a la landing de cada producto (www.prep4sales.com/qoti y /shopin). Aquí defines los botones de los bloques Qoti y Shopin de la portada y la presencia comercial de cada producto (lo que Google entiende de cómo vende); los textos de cada landing están en sus pestañas.</p>
             </div>
             <FieldEditor path="products" value={doc.products} onChange={(v) => update({ ...doc, products: v })} upload={upload} />
           </>
@@ -331,7 +331,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
           </>
         ) : null}
 
-        {tab === "gqoti" || tab === "gshopin" ? <SeoProduct key={tab} sb={sb} product={tab === "gqoti" ? "qoti" : "shopin"} onEdit={go} /> : null}
+        {tab === "gqoti" || tab === "gshopin" ? <SeoProduct key={tab} sb={sb} product={tab === "gqoti" ? "qoti" : "shopin"} presence={published.products[tab === "gqoti" ? "qoti" : "shopin"].presence} onEdit={go} /> : null}
 
         {tab === "imagenes" ? (
           <ImagesPanel images={doc.images} onChange={(v) => update({ ...doc, images: v })} upload={upload} />

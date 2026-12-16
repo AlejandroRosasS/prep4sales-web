@@ -2,6 +2,8 @@
 import { serverClient } from "@/lib/supabase-server";
 import { SCOPES, googleApi, serviceAccount } from "@/lib/google";
 import { syncProducts, type SyncLine } from "@/lib/seo/sync";
+import { syncSpeed, type SpeedLine } from "@/lib/seo/speedSync";
+import { syncLinks, type LinksLine } from "@/lib/seo/linksSync";
 
 /**
  * Google por producto (/admin › Google): lo que tiene que correr en el servidor porque usa la cuenta de
@@ -40,4 +42,29 @@ export async function seoGaProperties(): Promise<{ ok: boolean; email?: string; 
     (a.propertySummaries ?? []).map((p) => ({ id: p.property.replace("properties/", ""), name: `${p.displayName ?? p.property} (${a.displayName ?? a.account})` })),
   );
   return { ok: true, email: sa.client_email, list };
+}
+
+/** «Medir velocidad ahora»: PageSpeed de la landing y las 3 páginas con más clics (tarda 10 a 40 segundos). */
+export async function seoSpeedNow(product: string): Promise<{ ok: boolean; line?: SpeedLine; error?: string }> {
+  const sb = await editor();
+  if (!sb) return { ok: false, error: "No tienes permiso." };
+  try {
+    const [line] = await syncSpeed(sb, { product, force: true });
+    return { ok: Boolean(line && !line.error), line, error: line?.error };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "No se pudo medir." };
+  }
+}
+
+/** «Medir enlaces ahora»: Bing Webmaster Tools (necesita BING_WEBMASTER_API_KEY). */
+export async function seoLinksNow(product: string): Promise<{ ok: boolean; line?: LinksLine; error?: string }> {
+  const sb = await editor();
+  if (!sb) return { ok: false, error: "No tienes permiso." };
+  try {
+    const [line] = await syncLinks(sb, { product, force: true });
+    const bad = !line || /^error|falta|no está/.test(line.result);
+    return { ok: !bad, line, error: bad ? line?.result : undefined };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "No se pudo medir." };
+  }
 }

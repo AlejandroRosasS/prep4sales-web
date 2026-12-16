@@ -45,12 +45,15 @@ export const defaults = {
       pageLabel: "Conoce Qoti en detalle →",
       ctaLabel: "Agenda una demo de Qoti",
       ctaHref: "/contacto?interes=qoti",
+      // Presencia comercial: decide los datos estructurados (JSON-LD) de su landing. Ver src/lib/presence.ts.
+      presence: { mode: "online", country: "PE", city: "Lima", coverage: "country", areas: [] as string[] },
     },
     shopin: {
       name: "Shopin",
       pageLabel: "Conoce Shopin en detalle →",
       ctaLabel: "Quiero mi tienda gratis",
       ctaHref: "/contacto?interes=shopin",
+      presence: { mode: "online", country: "PE", city: "Lima", coverage: "country", areas: [] as string[] },
     },
   },
   hero: {
