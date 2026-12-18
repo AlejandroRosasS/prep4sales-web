@@ -27,6 +27,7 @@ export function Footer({ c }: { c: Content }) {
               <li><Link href={legalRoutes.terms}>{c.footer.termsLabel}</Link></li>
               <li><Link href={legalRoutes.cancellation}>{c.footer.cancellationLabel}</Link></li>
               <li><Link href={legalRoutes.privacy}>{c.footer.privacyLabel}</Link></li>
+              <li><Link href={legalRoutes.shopin}>{c.legal.shopin.title}</Link></li>
             </ul>
           </div>
           <div>

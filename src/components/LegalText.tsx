@@ -30,8 +30,8 @@ export function LegalArticle({ c, doc }: { c: Content; doc: LegalKey }) {
       <div className="wrap prose">
         <span className="kicker">Prep4Sales</span>
         <h1 style={{ fontSize: "clamp(30px,4vw,42px)" }}>{d.title}</h1>
-        <p className="lead">{fillLegal(d.lead, c)}</p>
-        {c.legal.updated ? <p className="muted" style={{ fontSize: 14 }}>Última actualización: {c.legal.updated}</p> : null}
+        <p className="lead"><Rich text={fillLegal(d.lead, c)} /></p>
+        {(d.updated || c.legal.updated) ? <p className="muted" style={{ fontSize: 14 }}>Última actualización: {d.updated || c.legal.updated}</p> : null}
         {d.sections.map((s, si) => (
           <Fragment key={si}>
             {s.title ? <h2>{s.title}</h2> : null}

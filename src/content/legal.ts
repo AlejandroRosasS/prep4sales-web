@@ -19,10 +19,11 @@ export const legalRoutes = {
   cancellation: "/cancelacion-y-reembolsos",
   privacy: "/privacidad",
   complaints: "/libro-de-reclamaciones",
+  shopin: "/shopin/condiciones",
 } as const;
 
-export type LegalKey = "terms" | "cancellation" | "privacy";
-export type LegalDoc = { title: string; description: string; lead: string; sections: { title: string; text: string }[] };
+export type LegalKey = "terms" | "cancellation" | "privacy" | "shopin";
+export type LegalDoc = { updated?: string; title: string; description: string; lead: string; sections: { title: string; text: string }[] };
 
 const terms: LegalDoc = {
   title: "Términos y condiciones",
@@ -168,11 +169,67 @@ const privacy: LegalDoc = {
   ],
 };
 
+// Contrato fijo de Shopin: complementa los términos generales con lo propio del producto (alta con reunión,
+// límites por plan, servicios adicionales y responsabilidades del comercio). Límites: platform_settings.plans.
+const shopin: LegalDoc = {
+  updated: "18 de diciembre de 2026",
+  title: "Condiciones del servicio Shopin",
+  description: "Contrato de suscripción de Shopin: cómo se contrata, qué incluye cada plan, límites, servicios adicionales, cobros y responsabilidades.",
+  lead: "Estas condiciones son el contrato de Shopin. Complementan nuestros [Términos y condiciones](/terminos) generales; si algo difiere, para Shopin manda este documento. Las aceptas al solicitar tu tienda y al activar un plan o un servicio.",
+  sections: [
+    {
+      title: "1. Qué es Shopin",
+      text: "Shopin es un servicio de software por suscripción de **{legalName}** (RUC {ruc}) que te da una tienda online con tu marca y un panel para administrar tu inventario, tus costos y márgenes, tus pedidos y tus ventas. Tú eres el vendedor de tus productos; Prep4Sales te da la herramienta.",
+    },
+    {
+      title: "2. Cómo se contrata",
+      text: "Shopin no se compra con un carrito. El proceso es:\n\n**1.** Solicitas tu tienda desde [prep4sales.com/shopin](/shopin) y eliges el plan que te interesa.\n\n**2.** Agendamos una reunión contigo para entender tu negocio.\n\n**3.** Armamos tu tienda y tu panel de administración, y los revisas con nosotros.\n\n**4.** Activamos tu plan. El plan Free se activa sin pago. Un plan pagado se activa cuando se aprueba el primer cobro, y desde ese día empieza tu primer periodo.",
+    },
+    {
+      title: "3. Planes y precios",
+      text: "Los planes son {shopinPlans}, en soles e IGV incluido. El plan Free no tiene costo ni plazo de vencimiento.\n\n**Free:** 50 MB para fotos, hasta 3,000 visitas, 30 pedidos, 100 correos y 300 avisos por Telegram al mes.\n\n**Pro:** 500 MB para fotos, hasta 30,000 visitas, 300 pedidos, 300 correos y 1,000 avisos por Telegram al mes.\n\n**Deluxe:** 5 GB para fotos y 5 GB para videos, hasta 100,000 visitas al mes, y pedidos, correos y avisos por Telegram sin límite.\n\nLas visitas, pedidos, correos y avisos se cuentan por mes calendario y se reinician el primer día de cada mes. El espacio para fotos y videos es lo que tienes guardado en total.",
+    },
+    {
+      title: "4. Si tu tienda necesita más",
+      text: "Te avisamos por correo cuando tu tienda llega al 80 % de un límite de su plan. Si la superas, tu tienda **no se apaga ni pierde pedidos**: te recomendamos pasar al plan siguiente.\n\nSi superas los límites de tu plan dos meses seguidos, te pediremos cambiar al plan que corresponde, con al menos 30 días de aviso. Puedes subir de plan cuando quieras.",
+    },
+    {
+      title: "5. Suscripción y cobros",
+      text: "Los planes pagados son una **suscripción mensual**: se cobran por adelantado y se renuevan automáticamente cada mes, en la misma fecha, hasta que los canceles.\n\nEl cobro lo hace Prep4Sales con la tarjeta que registraste, procesada de forma segura por **Culqi**. Nosotros no vemos ni guardamos los datos completos de tu tarjeta. Por cada cobro emitimos tu boleta o factura electrónica.\n\nSi un cobro de renovación no se aprueba, te avisamos y lo reintentamos durante unos días. Si no se logra, tu tienda pasa al plan Free con sus límites; no se borra.",
+    },
+    {
+      title: "6. Servicios adicionales",
+      text: "Además de tu plan puedes contratar servicios que hace nuestro equipo (por ejemplo, fotos de producto, diseño de logo, SEO o campañas de anuncios). El alcance, el precio y la forma de cobro de cada uno están en [prep4sales.com/shopin](/shopin#servicios) o en la propuesta que te enviemos, y los aceptas antes de que empecemos.\n\nLos servicios de **pago único** se cobran al aceptarlos. Los **mensuales o anuales** se renuevan como tu plan y pueden tener una permanencia mínima, que se indica antes de contratar (por ejemplo, 3 meses en el Plan de autoridad). Te entregamos cada avance en tu panel.\n\nEl presupuesto de los anuncios no está incluido: lo pagas directo a Meta o Google. No garantizamos una posición en Google ni un nivel de ventas: garantizamos el trabajo entregado.",
+    },
+    {
+      title: "7. Cancelación y cambios de plan",
+      text: "Puedes cancelar tu plan pagado cuando quieras, desde tu panel o escribiéndonos a {email}. El plan sigue activo hasta el último día del periodo pagado y luego tu tienda pasa al plan Free. No hay reembolsos prorrateados; los casos en que sí devolvemos dinero están en nuestra [Política de cancelación y reembolsos](/cancelacion-y-reembolsos).\n\nUn servicio con permanencia mínima se puede cancelar para que no se renueve al terminar esa permanencia.",
+    },
+    {
+      title: "8. Lo que te toca como vendedor",
+      text: "Tú eres el proveedor frente a tus compradores. Te corresponde:\n\n**·** Que tus productos, precios, fotos y textos sean verdaderos y que tengas derecho a usarlos.\n\n**·** Entregar lo que vendes, emitir los comprobantes de tus ventas, atender cambios, devoluciones y garantías, y tener tu propio Libro de reclamaciones cuando la ley te lo exija.\n\n**·** No vender productos prohibidos, falsificados o que requieran permisos que no tienes.\n\nLos pagos de tus compradores entran a tu propia cuenta de pasarela de pagos; sus comisiones son tuyas.",
+    },
+    {
+      title: "9. Tu tienda y tus datos",
+      text: "Tus productos, fotos, textos y la información de tus clientes son tuyos. El software, el diseño del panel y las plantillas de la tienda son de Prep4Sales.\n\nTratamos los datos de tus compradores solo por encargo tuyo y para prestarte el servicio, como explica nuestra [Política de privacidad](/privacidad). Si te vas, puedes pedirnos una copia de tus productos y pedidos antes de que se eliminen.",
+    },
+    {
+      title: "10. Suspensión",
+      text: "Podemos suspender tu tienda si la usas para actividades ilegales, para engañar a compradores o para vender productos prohibidos. Salvo que sea urgente, te avisamos antes y te damos un plazo para corregirlo.",
+    },
+    {
+      title: "11. Cambios y ley aplicable",
+      text: "Si cambiamos estas condiciones o el precio de un plan, te avisamos por correo al menos 30 días antes; el cambio no afecta el periodo que ya pagaste. Para resolver un reclamo puedes usar nuestro [Libro de reclamaciones](/libro-de-reclamaciones). Estas condiciones se rigen por las leyes de la República del Perú.",
+    },
+  ],
+};
+
 export const legalDefaults = {
   updated: "11 de diciembre de 2026",
   terms,
   cancellation,
   privacy,
+  shopin,
 };
 
 // ─────────── Libro de reclamaciones (D. S. 011-2011-PCM y modificatorias) ───────────
