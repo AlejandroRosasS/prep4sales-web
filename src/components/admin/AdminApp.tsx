@@ -4,6 +4,7 @@ import { defaults, mergeContent, SITE_KEY, type Content } from "@/content/defaul
 import { browserClient } from "@/lib/supabase-browser";
 import { refreshSite } from "@/app/admin/actions";
 import { HomeView } from "@/components/HomeView";
+import { LaunchPicker } from "@/components/admin/LaunchPicker";
 import { FieldEditor } from "@/components/admin/FieldEditor";
 import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
 import { LivePreview } from "@/components/admin/LivePreview";
@@ -293,6 +294,7 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
                     ? "Textos de www.prep4sales.com/qoti. «Destino de los botones de demo» decide a dónde llevan los botones: hoy al formulario de contacto; cuando la agenda de Qoti esté publicada, pon https://qoti.prep4sales.com/demo?utm_source=prep4sales."
                     : "Textos de www.prep4sales.com/shopin y de su formulario «Quiero mi tienda» (/shopin/solicitar). Las solicitudes llegan a Leads con interés Shopin."}</p>
                 </div>
+                {g === "shopinPage" ? <LaunchPicker page={doc.shopinPage} onChange={(p) => update({ ...doc, shopinPage: p })} /> : null}
                 <FieldEditor path={g} value={doc[g]} onChange={(v) => update({ ...doc, [g]: v })} upload={upload} />
               </div>
               <LivePreview c={doc} page={g === "qotiPage" ? "qoti" : "shopin"} focus={focusPath?.startsWith(g) ? { path: focusPath, value: getPath(doc, focusPath) } : null} />

@@ -169,3 +169,15 @@ background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-nunito),Nunito,ui
 .sl .plans span{border:0;background:none;border-radius:0;padding:0;font-weight:inherit;font-size:inherit}
 .sl .plans .badge{font-size:12px;font-weight:800;background:#151515;color:#fff;border-radius:999px;padding:3px 10px}
 .sl .sl-hint{font-weight:500;color:var(--muted)}
+/* «¿Te falta algo?»: servicios que destraban el lanzamiento, sin precio; cada tarjeta lleva a su servicio. */
+.sl .launch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.sl .lnch{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px 20px;border-radius:var(--r);background:#222;border:1px solid #333;color:#fff;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}
+.sl .lnch:hover{transform:translateY(-2px);background:#2a2a2a;border-color:#555}
+.sl .lnch .q{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#000;font:900 22px/1 var(--font-nunito),Nunito,sans-serif}
+.sl .lnch b{font-size:19px;line-height:1.3;font-weight:800;text-wrap:balance}
+.sl .lnch .svc-name{font-size:14.5px;color:#cfcfcf}
+.sl .lnch .go{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.sl .lnch .go svg{width:16px;height:16px}
+.sl .services .svc{scroll-margin-top:120px}
+.sl .services .svc:target{border-color:#151515;box-shadow:0 0 0 3px #151515}
+@media (max-width:600px){.sl .lnch{padding:18px 18px 16px;gap:8px}.sl .lnch .q{width:32px;height:32px;font-size:18px;border-radius:10px}.sl .lnch b{font-size:18px}}
