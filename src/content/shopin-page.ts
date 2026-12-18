@@ -100,6 +100,16 @@ export const shopinPage = {
       },
     ],
     note: "Precios en soles, IGV incluido.",
+    // Shopin no se vende con carrito: hay una reunión, armamos la tienda y su panel, y recién ahí se activa el plan.
+    howTo: {
+      title: "Cómo se contrata",
+      steps: [
+        "Tocas el botón del plan y nos cuentas de tu negocio.",
+        "Agendamos una reunión contigo para entender qué vendes.",
+        "Armamos tu tienda y tu panel de administración.",
+        "Activamos tu plan. Los planes pagados son una suscripción mensual: se cobran con tarjeta a través de Culqi y se renuevan cada mes hasta que los canceles.",
+      ],
+    },
   },
   cross: {
     title: "¿Tu empresa vende propuestas de alto valor a otras empresas?",

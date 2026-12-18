@@ -106,6 +106,12 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
             ))}
           </div>
           {t.plans.note ? <p className="muted" style={{ textAlign: "center", marginTop: 18, fontSize: 14 }}>{t.plans.note}</p> : null}
+          {t.plans.howTo?.steps?.length ? (
+            <div className="howto">
+              <b>{t.plans.howTo.title}</b>
+              <ol>{t.plans.howTo.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+            </div>
+          ) : null}
         </div>
       </section>
 
