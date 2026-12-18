@@ -181,3 +181,5 @@ background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-nunito),Nunito,ui
 .sl .services .svc{scroll-margin-top:120px}
 .sl .services .svc:target{border-color:#151515;box-shadow:0 0 0 3px #151515}
 @media (max-width:600px){.sl .lnch{padding:18px 18px 16px;gap:8px}.sl .lnch .q{width:32px;height:32px;font-size:18px;border-radius:10px}.sl .lnch b{font-size:18px}}
+.sl .services details.svc-inc summary{cursor:pointer;font-weight:700;color:#151515}
+.sl .services details.svc-inc p{margin-top:8px;white-space:pre-line}

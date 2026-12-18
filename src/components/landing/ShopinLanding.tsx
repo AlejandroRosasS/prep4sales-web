@@ -2,6 +2,7 @@ import type { Content, ShopinPage } from "@/content/defaults";
 import { ShopinIcon } from "./ShopinIcons";
 import { Piece } from "@/components/Piece";
 import { legalRoutes } from "@/content/legal";
+import { servicePrice, type ShopinService } from "@/lib/shopin-services";
 
 export const SHOPIN_REQUEST = "/shopin/solicitar";
 
@@ -11,10 +12,16 @@ export function serviceId(name: string) {
 }
 
 /** Landing de Shopin en www.prep4sales.com/shopin. Todo empuja a «Quiero mi tienda». */
-export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; images: Content["images"]; pieces?: Partial<Content["pieces"]> }) {
+export function ShopinLanding({ t, images, pieces = {}, services = [], picks = [] }: {
+  t: ShopinPage; images: Content["images"]; pieces?: Partial<Content["pieces"]>;
+  /** Servicios ACTIVOS del panel de Shopin (en vivo). */ services?: ShopinService[];
+  /** Elegidos para «¿Te falta algo?» en /admin, por id. */ picks?: Content["shopinLaunch"]["picks"];
+}) {
   const h = t.hero;
   // Servicios marcados para «¿Te falta algo?» en /admin (sin precio: cada tarjeta lleva a su servicio).
-  const launch = (t.services?.items ?? []).filter((v) => v.launch && v.name);
+  // Un elegido cuyo servicio se apagó en Shopin no está en services, así que no sale.
+  const byId = new Map(services.map((v) => [v.id, v]));
+  const launch = picks.flatMap((p) => { const v = byId.get(p.id); return v ? [{ ...v, hook: p.hook }] : []; });
   const req = (origin: string, plan?: string) => `${SHOPIN_REQUEST}?cta=${origin}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}`;
   return (
     <div className="sl">
@@ -131,7 +138,7 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
             <div className="sec-head"><span className="kicker">{t.launch.kicker}</span><h2>{t.launch.title}</h2>{t.launch.lead ? <p className="lead">{t.launch.lead}</p> : null}</div>
             <div className="launch">
               {launch.map((v) => (
-                <a className="lnch" key={v.name} href={`#${serviceId(v.name)}`} data-cta="shopin-falta-algo">
+                <a className="lnch" key={v.id} href={`#${serviceId(v.name)}`} data-cta="shopin-falta-algo">
                   <span className="q" aria-hidden="true">?</span>
                   <b>{v.hook || v.name}</b>
                   <span className="svc-name">{v.name}</span>
@@ -144,24 +151,26 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
         </section>
       ) : null}
 
-      {t.services?.items?.length ? (
+      {services.length ? (
         <section className="band" id="servicios">
           <div className="wrap">
             <div className="sec-head"><span className="kicker">{t.services.kicker}</span><h2>{t.services.title}</h2><p className="lead">{t.services.lead}</p></div>
             <div className="grid g3 services">
-              {t.services.items.map((v, i) => (
-                <div className="card svc" key={i} id={serviceId(v.name)}>
-                  <h3>{v.name}</h3>
-                  <p>{v.summary}</p>
-                  {v.includes ? <p className="svc-inc">{v.includes}</p> : null}
-                  <div className="svc-price">
-                    {v.price ? <b>{v.price}</b> : <b className="muted">{t.services.noPrice}</b>}
-                    {v.price ? <small> {t.services.billing[v.billing as keyof typeof t.services.billing] ?? ""}</small> : null}
-                    {v.minimum ? <small className="svc-min">{v.minimum}</small> : null}
+              {services.map((v) => {
+                const pr = servicePrice(v);
+                return (
+                  <div className="card svc" key={v.id} id={serviceId(v.name)}>
+                    <h3>{v.name}</h3>
+                    {v.summary ? <p>{v.summary}</p> : null}
+                    {v.details ? <details className="svc-inc"><summary>{t.services.more}</summary><p>{v.details}</p></details> : null}
+                    <div className="svc-price">
+                      {pr ? <>{pr.from ? <small>{t.services.priceFrom} </small> : null}<b>{pr.amount}</b>{pr.billing ? <small> {pr.billing}</small> : null}</> : <b className="muted">{t.services.noPrice}</b>}
+                      {v.min_months && v.min_months > 1 ? <small className="svc-min">{t.services.minimum.replace("{n}", String(v.min_months))}</small> : null}
+                    </div>
+                    <a className="btn btn-ghost btn-sm" href={`${SHOPIN_REQUEST}?cta=servicio&servicio=${encodeURIComponent(v.name)}`} data-cta="shopin-servicio">{t.services.ask}</a>
                   </div>
-                  <a className="btn btn-ghost btn-sm" href={`${SHOPIN_REQUEST}?cta=servicio&servicio=${encodeURIComponent(v.name)}`} data-cta="shopin-servicio">{t.services.ask}</a>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
