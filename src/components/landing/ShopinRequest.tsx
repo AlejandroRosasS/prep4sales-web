@@ -8,7 +8,7 @@ const okMail = (v: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 type Field = "name" | "phone" | "email" | "company" | "category" | "size";
 
 /** Formulario «Quiero mi tienda»: guarda el lead (interés Shopin) para el alta manual. */
-export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: string }) {
+export function ShopinRequest({ t, privacyHref, services = [] }: { t: ShopinPage; privacyHref: string; services?: string[] }) {
   const r = t.request;
   const [where, setWhere] = useState<string[]>([]);
   const [plan, setPlan] = useState(r.planOptions[0] ?? "");
@@ -24,8 +24,8 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
     const c = q.get("cta");
     if (c) setOrigin(c.slice(0, 40));
     const sv = q.get("servicio");
-    if (sv && (t.services?.items ?? []).some((x) => x.name === sv)) setService(sv);
-  }, [r.planOptions, t.services]);
+    if (sv && services.includes(sv)) setService(sv);
+  }, [r.planOptions, services]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

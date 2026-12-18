@@ -1,4 +1,5 @@
 "use client";
+import type { ShopinService } from "@/lib/shopin-services";
 import { useEffect, useRef, useState } from "react";
 import { productHref, type Content } from "@/content/defaults";
 import { Header } from "@/components/Header";
@@ -57,7 +58,7 @@ function findTarget(root: HTMLElement, group: string, value: unknown): Element |
 export type Focus = { path: string; value: unknown } | null;
 
 /** La web en miniatura al lado del editor: resalta lo que estás editando y lleva el scroll hasta ahí, como en Shopin. */
-export function LivePreview({ c, focus, page = "home" }: { c: Content; focus: Focus; page?: "home" | "qoti" | "shopin" }) {
+export function LivePreview({ c, focus, page = "home", services = [] }: { c: Content; focus: Focus; page?: "home" | "qoti" | "shopin"; services?: ShopinService[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -113,7 +114,7 @@ export function LivePreview({ c, focus, page = "home" }: { c: Content; focus: Fo
         <div ref={outer} className="adm-live-outer" style={{ height: box.h * scale || 400 }}>
           <div ref={inner} className="adm-live-page" style={{ width: WIDTH, transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden" }} inert>
             <Header nav={nav} logo={c.images.logoOnDark} />
-            <main>{page === "qoti" ? <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} mark={c.images.qotiMarkOnDark} pieces={c.pieces} /> : page === "shopin" ? <ShopinLanding t={c.shopinPage} images={c.images} pieces={c.pieces} /> : group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
+            <main>{page === "qoti" ? <QotiLanding t={c.qotiPage} demo={c.qotiPage.demoHref} signIn={c.qotiPage.signInHref} mark={c.images.qotiMarkOnDark} pieces={c.pieces} /> : page === "shopin" ? <ShopinLanding t={c.shopinPage} images={c.images} pieces={c.pieces} services={services} picks={c.shopinLaunch.picks} /> : group === "contact" ? <ContactView c={c} interest="qoti" /> : <HomeView c={c} />}</main>
             <Footer c={c} />
           </div>
           {hl ? (

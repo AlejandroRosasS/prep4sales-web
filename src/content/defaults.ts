@@ -174,6 +174,14 @@ export const defaults = {
     signInHref: "https://qoti.prep4sales.com/login",
   },
   shopinPage,
+  // «¿Te falta algo?» de /shopin: servicios elegidos (por id de platform_services) y la frase de cada tarjeta.
+  // Solo salen si el servicio está activo en Shopin. Se edita en /admin › Landing Shopin.
+  shopinLaunch: {
+    picks: [
+      { id: "7c53a91b-c297-4a4b-94d7-706dc96c8f18", hook: "¿Todavía no tienes logo ni colores de marca?" },
+      { id: "9b39ca47-8ecc-4eae-af72-7f64db8fe22a", hook: "¿No sabes por dónde empezar con tu tienda?" },
+    ] as { id: string; hook: string }[],
+  },
 };
 
 export type Content = typeof defaults;

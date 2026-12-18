@@ -35,7 +35,7 @@ export const LABELS: Record<string, string> = {
   services: "Servicios adicionales", includes: "Qué incluye", minimum: "Permanencia mínima", noPrice: "Texto sin precio", ask: "Texto del botón", billing: "Cobro (once, monthly o yearly)", "legal.shopin": "Condiciones del servicio Shopin", image: "Foto", summary: "Descripción", buy: "Texto del botón",
   "shopinPage.launch": "«¿Te falta algo?» (debajo de los planes)", more: "Texto del enlace de cada tarjeta",
   "shopinPage.launch.cta": "Botón a todos los servicios (vacío = no se muestra)",
-  "shopinPage.services.items.launch": "Mostrar en «¿Te falta algo?»", hook: "Frase en «¿Te falta algo?» (la pregunta que destraba)",
+  priceFrom: "Texto antes de un precio «desde»", "shopinPage.services.minimum": "Permanencia mínima ({n} = meses)", "shopinPage.services.more": "Enlace para ver el detalle",
   highlight: "Recomendado", period: "Periodo", note: "Nota", who: "Quién", tab: "Pestaña",
   ctaLabel: "Texto del botón", ctaHref: "Destino del botón",
   "seo.title": "Título de la portada en Google", "seo.description": "Descripción de la portada en Google",

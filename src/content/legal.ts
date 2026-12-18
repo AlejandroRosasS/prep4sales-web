@@ -199,7 +199,7 @@ const shopin: LegalDoc = {
     },
     {
       title: "6. Servicios adicionales",
-      text: "Además de tu plan puedes contratar servicios que hace nuestro equipo (por ejemplo, fotos de producto, diseño de logo, SEO o campañas de anuncios). El alcance, el precio y la forma de cobro de cada uno están en [prep4sales.com/shopin](/shopin#servicios) o en la propuesta que te enviemos, y los aceptas antes de que empecemos.\n\nLos servicios de **pago único** se cobran al aceptarlos. Los **mensuales o anuales** se renuevan como tu plan y pueden tener una permanencia mínima, que se indica antes de contratar (por ejemplo, 3 meses en el Plan de autoridad). Te entregamos cada avance en tu panel.\n\nEl presupuesto de los anuncios no está incluido: lo pagas directo a Meta o Google. No garantizamos una posición en Google ni un nivel de ventas: garantizamos el trabajo entregado.",
+      text: "Además de tu plan puedes contratar servicios que hace nuestro equipo (por ejemplo, diseño de marca). El alcance, el precio y la forma de cobro de cada uno están en [prep4sales.com/shopin](/shopin#servicios) o en la propuesta que te enviemos, y los aceptas antes de que empecemos.\n\nLos servicios de **pago único** se cobran al aceptarlos. Los **mensuales o anuales** se renuevan como tu plan y pueden tener una permanencia mínima, que se indica antes de contratar. Te entregamos cada avance en tu panel.\n\nEl presupuesto de los anuncios no está incluido: lo pagas directo a Meta o Google. No garantizamos una posición en Google ni un nivel de ventas: garantizamos el trabajo entregado.",
     },
     {
       title: "7. Cancelación y cambios de plan",

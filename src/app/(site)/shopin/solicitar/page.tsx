@@ -3,6 +3,7 @@ import "@/app/shopin-landing.css";
 import { ShopinIcon } from "@/components/landing/ShopinIcons";
 import { ShopinRequest } from "@/components/landing/ShopinRequest";
 import { getContent } from "@/lib/content";
+import { getShopinServices } from "@/lib/shopin-services";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { shopinPage: t } = await getContent();
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopinSolicitar() {
-  const { shopinPage: t } = await getContent();
+  const [{ shopinPage: t }, services] = await Promise.all([getContent(), getShopinServices()]);
   const r = t.request;
   return (
     <div className="sl">
@@ -29,7 +30,7 @@ export default async function ShopinSolicitar() {
             <ul>{r.points.map((p, i) => <li key={i}><ShopinIcon name="check" width={2.4} />{p}</li>)}</ul>
           </div>
           <div className="panel">
-            <ShopinRequest t={t} privacyHref="/privacidad" />
+            <ShopinRequest t={t} privacyHref="/privacidad" services={services.map((s) => s.name)} />
           </div>
         </div>
       </section>

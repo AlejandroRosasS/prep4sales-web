@@ -5,6 +5,7 @@ import { browserClient } from "@/lib/supabase-browser";
 import { refreshSite } from "@/app/admin/actions";
 import { HomeView } from "@/components/HomeView";
 import { LaunchPicker } from "@/components/admin/LaunchPicker";
+import type { ShopinService } from "@/lib/shopin-services";
 import { FieldEditor } from "@/components/admin/FieldEditor";
 import { Leads, useNewLeadsCount } from "@/components/admin/Leads";
 import { LivePreview } from "@/components/admin/LivePreview";
@@ -147,6 +148,8 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
   const setMsg = (m: { ok: boolean; text: string } | null) => { if (m) toast(m.text, m.ok); };
   const [busy, setBusy] = useState(false);
   const [versions, setVersions] = useState<Version[]>([]);
+  // Servicios activos del panel de Shopin (la misma fuente que la web pública).
+  const [services, setServices] = useState<ShopinService[]>([]);
 
   const load = useCallback(async () => {
     const { data } = await sb.from("web_docs").select("stage, body").eq("site", SITE_KEY);
@@ -159,6 +162,8 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
     setDirty(false);
     const { data: v } = await sb.from("web_doc_versions").select("id, published_at, body").eq("site", SITE_KEY).order("published_at", { ascending: false }).limit(20);
     setVersions((v ?? []) as Version[]);
+    const { data: sv } = await sb.rpc("web_shopin_services");
+    setServices((sv ?? []) as ShopinService[]);
   }, [sb]);
 
   useEffect(() => {
@@ -294,10 +299,10 @@ function Editor({ onSignOut }: { onSignOut: () => void }) {
                     ? "Textos de www.prep4sales.com/qoti. «Destino de los botones de demo» decide a dónde llevan los botones: hoy al formulario de contacto; cuando la agenda de Qoti esté publicada, pon https://qoti.prep4sales.com/demo?utm_source=prep4sales."
                     : "Textos de www.prep4sales.com/shopin y de su formulario «Quiero mi tienda» (/shopin/solicitar). Las solicitudes llegan a Leads con interés Shopin."}</p>
                 </div>
-                {g === "shopinPage" ? <LaunchPicker page={doc.shopinPage} onChange={(p) => update({ ...doc, shopinPage: p })} /> : null}
+                {g === "shopinPage" ? <LaunchPicker services={services} picks={doc.shopinLaunch.picks} onChange={(picks) => update({ ...doc, shopinLaunch: { ...doc.shopinLaunch, picks } })} /> : null}
                 <FieldEditor path={g} value={doc[g]} onChange={(v) => update({ ...doc, [g]: v })} upload={upload} />
               </div>
-              <LivePreview c={doc} page={g === "qotiPage" ? "qoti" : "shopin"} focus={focusPath?.startsWith(g) ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
+              <LivePreview c={doc} page={g === "qotiPage" ? "qoti" : "shopin"} services={services} focus={focusPath?.startsWith(g) ? { path: focusPath, value: getPath(doc, focusPath) } : null} />
             </div>
           );
         })() : null}
