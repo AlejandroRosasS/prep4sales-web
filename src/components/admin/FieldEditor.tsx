@@ -29,7 +29,7 @@ export function FieldEditor({ path, value, onChange, upload }: Props) {
 
   if (Array.isArray(value)) {
     const isText = value.every((x) => typeof x === "string");
-    const blank = isText ? "" : Object.fromEntries(Object.keys((value[0] as object) ?? {}).map((k) => [k, ""]));
+    const blank = isText ? "" : Object.fromEntries(Object.entries((value[0] as object) ?? {}).map(([k, v]) => [k, typeof v === "boolean" ? false : ""]));
     return (
       <div className="adm-f">
         <span className="lbl">{labelFor(path)}</span>

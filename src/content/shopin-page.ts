@@ -117,6 +117,16 @@ export const shopinPage = {
       ],
     },
   },
+  // «¿Te falta algo?»: bloque debajo de los planes con los servicios que destraban el lanzamiento de una marca.
+  // Sin precios: cada tarjeta lleva a su servicio en «Servicios adicionales». Qué servicios salen se marca en
+  // /admin › Landing Shopin (campo launch de cada servicio) y la frase de cada tarjeta es su hook.
+  launch: {
+    kicker: "¿Te falta algo?",
+    title: "¿Te falta algo para lanzar tu tienda?",
+    lead: "Muchas marcas no salen por lo que falta alrededor de la tienda: el logo, las fotos, los textos. Eso también lo hacemos nosotros.",
+    more: "Ver el servicio",
+    cta: "Ver todos los servicios adicionales",
+  },
   // Servicios adicionales: los mismos del catálogo del panel de Shopin (platform_services). Un servicio sin precio
   // muestra «Precio a cotizar»; Culqi pide precio visible, así que conviene llenarlos en /admin.
   services: {
@@ -127,13 +137,13 @@ export const shopinPage = {
     ask: "Solicitar",
     billing: { once: "pago único", monthly: "al mes", yearly: "al año" },
     items: [
-      { name: "Google anual", summary: "Dejamos tu tienda lista en Google y la cuidamos todo el año.", includes: "Search Console, Google Analytics, Merchant Center (tus productos gratis en Google Shopping) y perfil de Google Business, conectados y revisados cada mes. No incluye anuncios pagados (Google Ads).", billing: "yearly", price: "", minimum: "" },
-      { name: "Diseño de logo y portada", summary: "Logo, colores y portada de tu tienda, listos para Instagram.", includes: "Logo en versión larga y cuadrada, paleta de colores cargada en tu tienda, portada y círculos de Inicio. Dos rondas de cambios.", billing: "once", price: "", minimum: "" },
-      { name: "Sesión de fotos de producto", summary: "Fotos profesionales de tus productos para la tienda y redes.", includes: "Fotos con fondo limpio y fotos de ambiente, editadas y subidas a tus productos. La cantidad de productos y el lugar se coordinan antes.", billing: "once", price: "", minimum: "" },
-      { name: "Campañas en Meta o Google Ads", summary: "Armamos y cuidamos tus anuncios para traer más compradores.", includes: "Armado de campañas, públicos y anuncios, revisión semanal y reporte mensual. No incluye el presupuesto de los anuncios, que pagas directo a Meta o Google.", billing: "monthly", price: "", minimum: "Mínimo 1 mes" },
-      { name: "SEO de la tienda", summary: "Ordenamos tus textos para que Google te encuentre.", includes: "Títulos, descripciones y textos SEO de productos y líneas, palabras objetivo y revisión de errores de Google.", billing: "once", price: "", minimum: "" },
-      { name: "WhatsApp Business", summary: "Catálogo, respuestas rápidas y etiquetas en tu WhatsApp Business.", includes: "Configuración del perfil, catálogo con tus productos, respuestas rápidas y mensajes de bienvenida y ausencia.", billing: "once", price: "", minimum: "" },
-      { name: "Plan de autoridad", summary: "Conseguimos que otros sitios hablen de tu marca para que Google confíe más en ella.", includes: "Perfiles en Google Business, Bing Places, Apple Maps y directorios peruanos; menciones y enlaces en blogs, medios y aliados; reporte mensual con cada mención. No compramos enlaces ni garantizamos una posición en Google.", billing: "monthly", price: "", minimum: "Mínimo 3 meses" },
+      { name: "Google anual", summary: "Dejamos tu tienda lista en Google y la cuidamos todo el año.", includes: "Search Console, Google Analytics, Merchant Center (tus productos gratis en Google Shopping) y perfil de Google Business, conectados y revisados cada mes. No incluye anuncios pagados (Google Ads).", billing: "yearly", price: "", minimum: "", launch: true, hook: "¿Quieres que te encuentren en Google desde el primer día?" },
+      { name: "Diseño de logo y portada", summary: "Logo, colores y portada de tu tienda, listos para Instagram.", includes: "Logo en versión larga y cuadrada, paleta de colores cargada en tu tienda, portada y círculos de Inicio. Dos rondas de cambios.", billing: "once", price: "", minimum: "", launch: true, hook: "¿Todavía no tienes logo ni colores de marca?" },
+      { name: "Sesión de fotos de producto", summary: "Fotos profesionales de tus productos para la tienda y redes.", includes: "Fotos con fondo limpio y fotos de ambiente, editadas y subidas a tus productos. La cantidad de productos y el lugar se coordinan antes.", billing: "once", price: "", minimum: "", launch: true, hook: "¿Tus fotos no le hacen justicia a tus productos?" },
+      { name: "Campañas en Meta o Google Ads", summary: "Armamos y cuidamos tus anuncios para traer más compradores.", includes: "Armado de campañas, públicos y anuncios, revisión semanal y reporte mensual. No incluye el presupuesto de los anuncios, que pagas directo a Meta o Google.", billing: "monthly", price: "", minimum: "Mínimo 1 mes", launch: false, hook: "¿Quieres que tu lanzamiento llegue a más gente?" },
+      { name: "SEO de la tienda", summary: "Ordenamos tus textos para que Google te encuentre.", includes: "Títulos, descripciones y textos SEO de productos y líneas, palabras objetivo y revisión de errores de Google.", billing: "once", price: "", minimum: "", launch: true, hook: "¿No sabes qué títulos y descripciones ponerles a tus productos?" },
+      { name: "WhatsApp Business", summary: "Catálogo, respuestas rápidas y etiquetas en tu WhatsApp Business.", includes: "Configuración del perfil, catálogo con tus productos, respuestas rápidas y mensajes de bienvenida y ausencia.", billing: "once", price: "", minimum: "", launch: false, hook: "¿Tus clientes te escriben por WhatsApp y no das abasto?" },
+      { name: "Plan de autoridad", summary: "Conseguimos que otros sitios hablen de tu marca para que Google confíe más en ella.", includes: "Perfiles en Google Business, Bing Places, Apple Maps y directorios peruanos; menciones y enlaces en blogs, medios y aliados; reporte mensual con cada mención. No compramos enlaces ni garantizamos una posición en Google.", billing: "monthly", price: "", minimum: "Mínimo 3 meses", launch: false, hook: "¿Quieres que Google confíe más en tu marca?" },
     ],
   },
   cross: {

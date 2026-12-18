@@ -5,9 +5,16 @@ import { legalRoutes } from "@/content/legal";
 
 export const SHOPIN_REQUEST = "/shopin/solicitar";
 
+/** Ancla de cada servicio adicional (#servicio-diseno-de-logo-y-portada), por su nombre. */
+export function serviceId(name: string) {
+  return `servicio-${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
 /** Landing de Shopin en www.prep4sales.com/shopin. Todo empuja a «Quiero mi tienda». */
 export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; images: Content["images"]; pieces?: Partial<Content["pieces"]> }) {
   const h = t.hero;
+  // Servicios marcados para «¿Te falta algo?» en /admin (sin precio: cada tarjeta lleva a su servicio).
+  const launch = (t.services?.items ?? []).filter((v) => v.launch && v.name);
   const req = (origin: string, plan?: string) => `${SHOPIN_REQUEST}?cta=${origin}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}`;
   return (
     <div className="sl">
@@ -118,13 +125,32 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
         </div>
       </section>
 
+      {launch.length && t.launch ? (
+        <section className="band dark" id="te-falta-algo">
+          <div className="wrap">
+            <div className="sec-head"><span className="kicker">{t.launch.kicker}</span><h2>{t.launch.title}</h2>{t.launch.lead ? <p className="lead">{t.launch.lead}</p> : null}</div>
+            <div className="launch">
+              {launch.map((v) => (
+                <a className="lnch" key={v.name} href={`#${serviceId(v.name)}`} data-cta="shopin-falta-algo">
+                  <span className="q" aria-hidden="true">?</span>
+                  <b>{v.hook || v.name}</b>
+                  <span className="svc-name">{v.name}</span>
+                  <span className="go">{t.launch.more}<ShopinIcon name="arrow" width={2.4} /></span>
+                </a>
+              ))}
+            </div>
+            {t.launch.cta ? <div className="ctas"><a className="btn btn-cta" href="#servicios" data-cta="shopin-falta-algo-todos">{t.launch.cta}</a></div> : null}
+          </div>
+        </section>
+      ) : null}
+
       {t.services?.items?.length ? (
         <section className="band" id="servicios">
           <div className="wrap">
             <div className="sec-head"><span className="kicker">{t.services.kicker}</span><h2>{t.services.title}</h2><p className="lead">{t.services.lead}</p></div>
             <div className="grid g3 services">
               {t.services.items.map((v, i) => (
-                <div className="card svc" key={i}>
+                <div className="card svc" key={i} id={serviceId(v.name)}>
                   <h3>{v.name}</h3>
                   <p>{v.summary}</p>
                   {v.includes ? <p className="svc-inc">{v.includes}</p> : null}
