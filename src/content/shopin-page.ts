@@ -75,10 +75,29 @@ export const shopinPage = {
     lead: "El plan Free no vence. Cambias de plan cuando tu tienda lo pida.",
     recommended: "Recomendado",
     startWith: "Empezar con",
+    // Culqi pide que cada producto tenga foto, descripción clara y precio visible, con un botón de compra.
     items: [
-      { name: "Free", price: "S/ 0", period: "gratis, sin plazo", highlight: false, points: ["Tienda con tu marca", "Inventario y gestión de ventas", "Integración con Google"] },
-      { name: "Pro", price: "S/ 19.90", period: "al mes", highlight: true, points: ["Todo lo de Free", "Pagos en línea con tarjeta"] },
-      { name: "Deluxe", price: "S/ 69.90", period: "al mes", highlight: false, points: ["Todo lo de Pro"] },
+      {
+        name: "Free", price: "S/ 0", period: "gratis, sin plazo", highlight: false,
+        image: "/plans/shopin-free.svg",
+        summary: "Tu tienda online con tu marca, sin costo y sin fecha de vencimiento. Cargas tus productos, controlas tu inventario y gestionas tus ventas, y tus clientes te encuentran en Google.",
+        points: ["Tienda con tu marca", "Inventario y gestión de ventas", "Integración con Google"],
+        buy: "Empezar gratis",
+      },
+      {
+        name: "Pro", price: "S/ 19.90", period: "al mes", highlight: true,
+        image: "/plans/shopin-pro.svg",
+        summary: "Todo lo del plan Free y, además, cobras en línea: tus clientes pagan con tarjeta dentro de tu tienda. Suscripción mensual que se renueva sola y cancelas cuando quieras.",
+        points: ["Todo lo de Free", "Pagos en línea con tarjeta"],
+        buy: "Contratar Pro",
+      },
+      {
+        name: "Deluxe", price: "S/ 69.90", period: "al mes", highlight: false,
+        image: "/plans/shopin-deluxe.svg",
+        summary: "Todo lo del plan Pro, en nuestro plan más completo. Suscripción mensual que se renueva sola y cancelas cuando quieras.",
+        points: ["Todo lo de Pro"],
+        buy: "Contratar Deluxe",
+      },
     ],
     note: "Precios en soles, IGV incluido.",
   },

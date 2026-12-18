@@ -31,6 +31,7 @@ export const LABELS: Record<string, string> = {
   themTitle: "Columna CRM: título", them: "Columna CRM: puntos", usTitle: "Columna Qoti: título", us: "Columna Qoti: puntos",
   punch: "Frase final", punchSub: "Frase final (celeste)", beforeTitle: "Antes: título", before: "Antes: puntos", afterTitle: "Después: título", after: "Después: puntos",
   footnote: "Nota al pie", recommended: "Etiqueta «Recomendado»", startWith: "Texto del botón (antes del nombre del plan)",
+  image: "Foto", summary: "Descripción", buy: "Texto del botón",
   highlight: "Recomendado", period: "Periodo", note: "Nota", who: "Quién", tab: "Pestaña",
   ctaLabel: "Texto del botón", ctaHref: "Destino del botón",
   "seo.title": "Título de la portada en Google", "seo.description": "Descripción de la portada en Google",

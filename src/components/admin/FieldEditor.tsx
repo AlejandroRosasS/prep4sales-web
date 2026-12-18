@@ -23,7 +23,7 @@ export function FieldEditor({ path, value, onChange, upload }: Props) {
   }
 
   if (typeof value === "string") {
-    if (path.startsWith("images.")) return <ImageField path={path} value={value} onChange={set} upload={upload} />;
+    if (path.startsWith("images.") || key === "image") return <ImageField path={path} value={value} onChange={set} upload={upload} />;
     return <TextField path={path} value={value} onChange={set} long={LONG.test(key) || value.length > 90} />;
   }
 

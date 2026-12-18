@@ -96,10 +96,12 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
           <div className="plans">
             {t.plans.items.map((p, i) => (
               <div className={`plan${p.highlight ? " hl" : ""}`} key={i}>
+                {p.image ? <img className="pimg" src={p.image} alt={`Plan ${p.name} de Shopin`} width={480} height={300} loading="lazy" /> : null}
                 <div className="pname">{p.name}{p.highlight ? <span className="badge">{t.plans.recommended}</span> : null}</div>
                 <div className="price">{p.price} {p.period ? <small>{p.period}</small> : null}</div>
+                {p.summary ? <p className="psum">{p.summary}</p> : null}
                 <ul>{p.points.map((x, j) => <li key={j}><ShopinIcon name="check" /><span>{x}</span></li>)}</ul>
-                <a className={`btn ${p.highlight ? "btn-cta" : "btn-ghost"}`} href={req(`plan-${p.name.toLowerCase()}`, p.name)} data-cta={`shopin-plan-${p.name.toLowerCase()}`}>{t.plans.startWith} {p.name}</a>
+                <a className={`btn ${p.highlight ? "btn-cta" : "btn-ghost"}`} href={req(`plan-${p.name.toLowerCase()}`, p.name)} data-cta={`shopin-plan-${p.name.toLowerCase()}`}>{p.buy || `${t.plans.startWith} ${p.name}`}</a>
               </div>
             ))}
           </div>

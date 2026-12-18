@@ -102,7 +102,10 @@ background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-nunito),Nunito,ui
 .sl .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .sl .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
 .sl .plan li svg{width:20px;height:20px;margin-top:3px;color:var(--success)}
+.sl .plans .plan{display:flex;flex-direction:column}
 .sl .plan .btn{margin-top:auto}
+.sl .plan .pimg{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#F9F9F9}
+.sl .plan .psum{margin:0;color:#555;font-size:15px;line-height:1.55}
 @media (max-width:900px){.sl .plans{grid-template-columns:1fr}}
 .sl .cross{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:22px 26px;background:#fff}
 .sl .cross img{height:28px;width:auto;background:var(--p4s-navy);padding:8px 12px;border-radius:12px;box-sizing:content-box}
