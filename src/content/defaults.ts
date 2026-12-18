@@ -189,7 +189,19 @@ export type PieceKey = keyof Content["pieces"];
 /** Mezcla lo publicado sobre los defaults: objetos se mezclan por clave; arrays y valores se reemplazan si el tipo coincide. */
 export function mergeContent<T>(base: T, over: unknown): T {
   if (over === undefined || over === null) return base;
-  if (Array.isArray(base)) return (Array.isArray(over) ? over : base) as T;
+  if (Array.isArray(base)) {
+    if (!Array.isArray(over)) return base;
+    // Las listas guardadas reemplazan a las de los defaults, pero un ítem con nombre recibe las claves
+    // nuevas de su par en los defaults (p. ej. la foto y la descripción de cada plan). Se empareja por
+    // nombre, nunca por posición: si el ítem no tiene par, queda tal cual se guardó.
+    const byName = new Map<string, unknown>();
+    for (const b of base) if (b && typeof b === "object" && typeof (b as { name?: unknown }).name === "string") byName.set((b as { name: string }).name, b);
+    return over.map((o) => {
+      const name = o && typeof o === "object" ? (o as { name?: unknown }).name : undefined;
+      const twin = typeof name === "string" ? byName.get(name) : undefined;
+      return twin ? { ...(o as object), ...(mergeContent(twin, o) as object) } : o;
+    }) as T;
+  }
   if (base && typeof base === "object") {
     if (typeof over !== "object" || Array.isArray(over)) return base;
     const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };

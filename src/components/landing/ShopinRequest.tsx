@@ -13,6 +13,7 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
   const [where, setWhere] = useState<string[]>([]);
   const [plan, setPlan] = useState(r.planOptions[0] ?? "");
   const [origin, setOrigin] = useState("directo");
+  const [service, setService] = useState("");
   const [bad, setBad] = useState<Partial<Record<Field, boolean>>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "limited">("idle");
 
@@ -22,7 +23,9 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
     if (p && r.planOptions.includes(p)) setPlan(p);
     const c = q.get("cta");
     if (c) setOrigin(c.slice(0, 40));
-  }, [r.planOptions]);
+    const sv = q.get("servicio");
+    if (sv && (t.services?.items ?? []).some((x) => x.name === sv)) setService(sv);
+  }, [r.planOptions, t.services]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,6 +49,7 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
       `Productos: ${v("size")}`,
       `Dónde vende hoy: ${where.length ? where.join(", ") : "—"}`,
       `Plan que le interesa: ${plan || "—"}`,
+      ...(service ? [`Servicio adicional: ${service}`] : []),
       `Botón: ${origin}`,
     ].join("\n");
     try {
@@ -108,6 +112,7 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
           </div>
         </div>
         <div className="field full">
+          {service ? <p className="muted" style={{ margin: "0 0 8px" }}>Servicio adicional: <b>{service}</b></p> : null}
           <span className="lbl" id="l-plan">{r.plan}</span>
           <div className="chips" role="group" aria-labelledby="l-plan">
             {r.planOptions.map((p) => <button key={p} type="button" aria-pressed={plan === p} onClick={() => setPlan(p)}>{p}</button>)}
@@ -118,7 +123,7 @@ export function ShopinRequest({ t, privacyHref }: { t: ShopinPage; privacyHref: 
         <p role="alert" style={{ color: "var(--danger)", marginTop: 14 }}>{state === "limited" ? r.rateLimited : r.error}</p>
       ) : null}
       <div className="form-foot">
-        <p className="legal">{r.legal} <a href={privacyHref}>Política de privacidad</a></p>
+        <p className="legal">{r.legal} <a href={privacyHref}>Política de privacidad</a> · <a href="/shopin/condiciones">Condiciones del servicio Shopin</a></p>
         <button className="btn btn-cta" type="submit" disabled={state === "sending"}>{state === "sending" ? "Enviando…" : r.submit}</button>
       </div>
     </form>

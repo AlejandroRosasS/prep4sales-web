@@ -102,7 +102,23 @@ background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-nunito),Nunito,ui
 .sl .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .sl .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
 .sl .plan li svg{width:20px;height:20px;margin-top:3px;color:var(--success)}
+.sl .plans .plan{display:flex;flex-direction:column}
 .sl .plan .btn{margin-top:auto}
+.sl .plan .pimg{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#F9F9F9}
+.sl .howto{max-width:760px;margin:22px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 24px}
+.sl .howto b{font-size:17px}
+.sl .howto ol{margin:10px 0 0;padding-left:22px;display:grid;gap:6px;color:#555;font-size:15px}
+.sl .howto .terms-link{margin:12px 0 0;font-size:15px}
+.sl .howto .terms-link a{color:#151515;font-weight:700}
+.sl .services .svc{display:flex;flex-direction:column;gap:10px}
+.sl .services .svc h3{margin:0}
+.sl .services .svc p{margin:0}
+.sl .services .svc-inc{font-size:14px;color:#555}
+.sl .services .svc-price{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.sl .services .svc-price b{font-size:19px}
+.sl .services .svc-min{flex-basis:100%;color:#555}
+.sl .services .btn{align-self:flex-start}
+.sl .plan .psum{margin:0;color:#555;font-size:15px;line-height:1.55}
 @media (max-width:900px){.sl .plans{grid-template-columns:1fr}}
 .sl .cross{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:22px 26px;background:#fff}
 .sl .cross img{height:28px;width:auto;background:var(--p4s-navy);padding:8px 12px;border-radius:12px;box-sizing:content-box}

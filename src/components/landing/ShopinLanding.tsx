@@ -1,6 +1,7 @@
 import type { Content, ShopinPage } from "@/content/defaults";
 import { ShopinIcon } from "./ShopinIcons";
 import { Piece } from "@/components/Piece";
+import { legalRoutes } from "@/content/legal";
 
 export const SHOPIN_REQUEST = "/shopin/solicitar";
 
@@ -96,16 +97,49 @@ export function ShopinLanding({ t, images, pieces = {} }: { t: ShopinPage; image
           <div className="plans">
             {t.plans.items.map((p, i) => (
               <div className={`plan${p.highlight ? " hl" : ""}`} key={i}>
+                {p.image ? <img className="pimg" src={p.image} alt={`Plan ${p.name} de Shopin`} width={480} height={300} loading="lazy" /> : null}
                 <div className="pname">{p.name}{p.highlight ? <span className="badge">{t.plans.recommended}</span> : null}</div>
                 <div className="price">{p.price} {p.period ? <small>{p.period}</small> : null}</div>
-                <ul>{p.points.map((x, j) => <li key={j}><ShopinIcon name="check" /><span>{x}</span></li>)}</ul>
-                <a className={`btn ${p.highlight ? "btn-cta" : "btn-ghost"}`} href={req(`plan-${p.name.toLowerCase()}`, p.name)} data-cta={`shopin-plan-${p.name.toLowerCase()}`}>{t.plans.startWith} {p.name}</a>
+                {p.summary ? <p className="psum">{p.summary}</p> : null}
+                <ul>{[...(p.limits ?? []), ...p.points].map((x, j) => <li key={j}><ShopinIcon name="check" /><span>{x}</span></li>)}</ul>
+                <a className={`btn ${p.highlight ? "btn-cta" : "btn-ghost"}`} href={req(`plan-${p.name.toLowerCase()}`, p.name)} data-cta={`shopin-plan-${p.name.toLowerCase()}`}>{p.buy || `${t.plans.startWith} ${p.name}`}</a>
               </div>
             ))}
           </div>
           {t.plans.note ? <p className="muted" style={{ textAlign: "center", marginTop: 18, fontSize: 14 }}>{t.plans.note}</p> : null}
+          {t.plans.limitsNote ? <p className="muted" style={{ textAlign: "center", marginTop: 8, fontSize: 14 }}>{t.plans.limitsNote}</p> : null}
+          {t.plans.howTo?.steps?.length ? (
+            <div className="howto">
+              <b>{t.plans.howTo.title}</b>
+              <ol>{t.plans.howTo.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+              {t.plans.termsLink ? <p className="terms-link"><a href={legalRoutes.shopin}>{t.plans.termsLink}</a></p> : null}
+            </div>
+          ) : null}
         </div>
       </section>
+
+      {t.services?.items?.length ? (
+        <section className="band" id="servicios">
+          <div className="wrap">
+            <div className="sec-head"><span className="kicker">{t.services.kicker}</span><h2>{t.services.title}</h2><p className="lead">{t.services.lead}</p></div>
+            <div className="grid g3 services">
+              {t.services.items.map((v, i) => (
+                <div className="card svc" key={i}>
+                  <h3>{v.name}</h3>
+                  <p>{v.summary}</p>
+                  {v.includes ? <p className="svc-inc">{v.includes}</p> : null}
+                  <div className="svc-price">
+                    {v.price ? <b>{v.price}</b> : <b className="muted">{t.services.noPrice}</b>}
+                    {v.price ? <small> {t.services.billing[v.billing as keyof typeof t.services.billing] ?? ""}</small> : null}
+                    {v.minimum ? <small className="svc-min">{v.minimum}</small> : null}
+                  </div>
+                  <a className="btn btn-ghost btn-sm" href={`${SHOPIN_REQUEST}?cta=servicio&servicio=${encodeURIComponent(v.name)}`} data-cta="shopin-servicio">{t.services.ask}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="band" style={{ paddingBlock: "clamp(40px,6vw,72px)" }}>
         <div className="wrap">

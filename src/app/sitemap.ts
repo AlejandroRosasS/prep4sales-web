@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/qoti", "weekly", 0.9),
     page("/shopin", "weekly", 0.9),
     page("/shopin/solicitar", "monthly", 0.7),
+    page("/shopin/condiciones", "yearly", 0.3),
     page("/contacto", "monthly", 0.8),
     page("/terminos", "yearly", 0.2),
     page("/cancelacion-y-reembolsos", "yearly", 0.2),

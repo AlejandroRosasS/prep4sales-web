@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="Nunito, Arial, sans-serif">
+  <rect width="480" height="300" fill="#F9F9F9"/>
+  <rect x="30" y="30" width="300" height="240" rx="14" fill="#fff" stroke="#EAE7E7" stroke-width="2"/>
+  <rect x="30" y="30" width="300" height="30" rx="14" fill="#EAE7E7"/>
+  <rect x="30" y="46" width="300" height="14" fill="#EAE7E7"/>
+  <circle cx="50" cy="45" r="5" fill="#555"/><circle cx="66" cy="45" r="5" fill="#999"/><circle cx="82" cy="45" r="5" fill="#ccc"/>
+  <text x="50" y="86" font-size="14" font-weight="800" fill="#151515">TU MARCA</text>
+  <text x="50" y="112" font-size="12" font-weight="700" fill="#555">Tu pedido</text>
+  <rect x="50" y="122" width="56" height="44" rx="8" fill="#EAE7E7"/><rect x="116" y="130" width="120" height="8" rx="4" fill="#151515"/><rect x="116" y="146" width="70" height="8" rx="4" fill="#999"/>
+  <rect x="50" y="176" width="56" height="44" rx="8" fill="#EAE7E7"/><rect x="116" y="184" width="120" height="8" rx="4" fill="#151515"/><rect x="116" y="200" width="70" height="8" rx="4" fill="#999"/>
+  <rect x="50" y="232" width="260" height="24" rx="12" fill="#151515"/>
+  <text x="180" y="248" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Pagar con tarjeta</text>
+  <rect x="250" y="96" width="200" height="150" rx="16" fill="#fff" stroke="#151515" stroke-width="2"/>
+  <rect x="270" y="116" width="160" height="96" rx="12" fill="#151515"/>
+  <rect x="286" y="134" width="28" height="20" rx="4" fill="#EAE7E7"/>
+  <rect x="286" y="170" width="128" height="8" rx="4" fill="#555"/>
+  <rect x="286" y="188" width="60" height="8" rx="4" fill="#555"/>
+  <circle cx="290" cy="228" r="9" fill="#1F9D55"/>
+  <path d="M285 228l3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="306" y="232" font-size="12" font-weight="800" fill="#151515">Pago aprobado</text>
+</svg>

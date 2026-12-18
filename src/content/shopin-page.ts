@@ -75,12 +75,66 @@ export const shopinPage = {
     lead: "El plan Free no vence. Cambias de plan cuando tu tienda lo pida.",
     recommended: "Recomendado",
     startWith: "Empezar con",
+    // Culqi pide que cada producto tenga foto, descripción clara y precio visible, con un botón de compra.
     items: [
-      { name: "Free", price: "S/ 0", period: "gratis, sin plazo", highlight: false, points: ["Tienda con tu marca", "Inventario y gestión de ventas", "Integración con Google"] },
-      { name: "Pro", price: "S/ 19.90", period: "al mes", highlight: true, points: ["Todo lo de Free", "Pagos en línea con tarjeta"] },
-      { name: "Deluxe", price: "S/ 69.90", period: "al mes", highlight: false, points: ["Todo lo de Pro"] },
+      {
+        name: "Free", price: "S/ 0", period: "gratis, sin plazo", highlight: false,
+        image: "/plans/shopin-free.svg",
+        summary: "Tu tienda online con tu marca, sin costo y sin fecha de vencimiento. Cargas tus productos, controlas tu inventario y gestionas tus ventas, y tus clientes te encuentran en Google.",
+        points: ["Tienda con tu marca", "Inventario y gestión de ventas", "Integración con Google"],
+        // Límites reales del panel de Shopin (platform_settings.plans).
+        limits: ["50 MB para fotos de tus productos", "Hasta 3,000 visitas al mes", "Hasta 30 pedidos al mes"],
+        buy: "Empezar gratis",
+      },
+      {
+        name: "Pro", price: "S/ 19.90", period: "al mes", highlight: true,
+        image: "/plans/shopin-pro.svg",
+        summary: "Todo lo del plan Free y, además, cobras en línea: tus clientes pagan con tarjeta dentro de tu tienda. Suscripción mensual que se renueva sola y cancelas cuando quieras.",
+        points: ["Todo lo de Free", "Pagos en línea con tarjeta"],
+        limits: ["500 MB para fotos de tus productos", "Hasta 30,000 visitas al mes", "Hasta 300 pedidos al mes"],
+        buy: "Contratar Pro",
+      },
+      {
+        name: "Deluxe", price: "S/ 69.90", period: "al mes", highlight: false,
+        image: "/plans/shopin-deluxe.svg",
+        summary: "Todo lo del plan Pro con mucho más espacio: 5 GB para fotos y 5 GB para videos de tus productos, más visitas y pedidos sin límite. Suscripción mensual que se renueva sola y cancelas cuando quieras.",
+        points: ["Todo lo de Pro"],
+        limits: ["5 GB para fotos de tus productos", "5 GB para videos de tus productos", "Hasta 100,000 visitas al mes", "Pedidos sin límite"],
+        buy: "Contratar Deluxe",
+      },
     ],
     note: "Precios en soles, IGV incluido.",
+    limitsNote: "¿Cuándo cambiar de plan? Cuando tu tienda necesite más espacio, visitas o pedidos que los de tu plan. Te avisamos al llegar al 80 % de un límite.",
+    termsLink: "Condiciones del servicio Shopin",
+    // Shopin no se vende con carrito: hay una reunión, armamos la tienda y su panel, y recién ahí se activa el plan.
+    howTo: {
+      title: "Cómo se contrata",
+      steps: [
+        "Tocas el botón del plan y nos cuentas de tu negocio.",
+        "Agendamos una reunión contigo para entender qué vendes.",
+        "Armamos tu tienda y tu panel de administración.",
+        "Activamos tu plan. Los planes pagados son una suscripción mensual: se cobran con tarjeta a través de Culqi y se renuevan cada mes hasta que los canceles.",
+      ],
+    },
+  },
+  // Servicios adicionales: los mismos del catálogo del panel de Shopin (platform_services). Un servicio sin precio
+  // muestra «Precio a cotizar»; Culqi pide precio visible, así que conviene llenarlos en /admin.
+  services: {
+    kicker: "Servicios adicionales",
+    title: "Te ayudamos a vender más",
+    lead: "Servicios que contratas aparte, con cualquier plan. Los hace nuestro equipo y te entregamos cada avance en tu panel.",
+    noPrice: "Precio a cotizar",
+    ask: "Solicitar",
+    billing: { once: "pago único", monthly: "al mes", yearly: "al año" },
+    items: [
+      { name: "Google anual", summary: "Dejamos tu tienda lista en Google y la cuidamos todo el año.", includes: "Search Console, Google Analytics, Merchant Center (tus productos gratis en Google Shopping) y perfil de Google Business, conectados y revisados cada mes. No incluye anuncios pagados (Google Ads).", billing: "yearly", price: "", minimum: "" },
+      { name: "Diseño de logo y portada", summary: "Logo, colores y portada de tu tienda, listos para Instagram.", includes: "Logo en versión larga y cuadrada, paleta de colores cargada en tu tienda, portada y círculos de Inicio. Dos rondas de cambios.", billing: "once", price: "", minimum: "" },
+      { name: "Sesión de fotos de producto", summary: "Fotos profesionales de tus productos para la tienda y redes.", includes: "Fotos con fondo limpio y fotos de ambiente, editadas y subidas a tus productos. La cantidad de productos y el lugar se coordinan antes.", billing: "once", price: "", minimum: "" },
+      { name: "Campañas en Meta o Google Ads", summary: "Armamos y cuidamos tus anuncios para traer más compradores.", includes: "Armado de campañas, públicos y anuncios, revisión semanal y reporte mensual. No incluye el presupuesto de los anuncios, que pagas directo a Meta o Google.", billing: "monthly", price: "", minimum: "Mínimo 1 mes" },
+      { name: "SEO de la tienda", summary: "Ordenamos tus textos para que Google te encuentre.", includes: "Títulos, descripciones y textos SEO de productos y líneas, palabras objetivo y revisión de errores de Google.", billing: "once", price: "", minimum: "" },
+      { name: "WhatsApp Business", summary: "Catálogo, respuestas rápidas y etiquetas en tu WhatsApp Business.", includes: "Configuración del perfil, catálogo con tus productos, respuestas rápidas y mensajes de bienvenida y ausencia.", billing: "once", price: "", minimum: "" },
+      { name: "Plan de autoridad", summary: "Conseguimos que otros sitios hablen de tu marca para que Google confíe más en ella.", includes: "Perfiles en Google Business, Bing Places, Apple Maps y directorios peruanos; menciones y enlaces en blogs, medios y aliados; reporte mensual con cada mención. No compramos enlaces ni garantizamos una posición en Google.", billing: "monthly", price: "", minimum: "Mínimo 3 meses" },
+    ],
   },
   cross: {
     title: "¿Tu empresa vende propuestas de alto valor a otras empresas?",
